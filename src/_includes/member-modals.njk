@@ -1,26 +1,62 @@
-{# "View profile" pop-ups for the board, from team.yaml (profile, position, department, ask_me_about). #}
+{# "View profile" pop-ups for the board, from team.yaml (avatar, title, position, profile, department, domains, ask_me_about, outside_the_lab).
+   Anything still in [square brackets] (TO CONFIRM) is left out of the pop-up. #}
 {% for member in team %}{% if member.profile %}
-<div id="member-{{ member.first_name | lower }}-modal" class="modal">
+{% set full_name = member.first_name ~ " " ~ member.last_name %}
+<div id="member-{{ member.first_name | lower }}-modal" class="modal profile-modal">
 	<div class="modal-background"></div>
-	<div class="modal-card">
-		<header class="modal-card-head">
-			<h2 class="modal-card-title">{{ member.first_name }} {{ member.last_name }}</h2>
-			<button class="delete" aria-label="close"></button>
+	<div class="modal-card profile-card" role="dialog" aria-modal="true" aria-labelledby="member-{{ member.first_name | lower }}-name">
+		<header class="modal-card-head profile-card__head">
+			<button class="delete profile-card__close" aria-label="close"></button>
+			<figure class="profile-card__photo">
+				<img src="{{ member | avatarUrl }}" alt="Headshot of {{ full_name }}" width="160" height="160" />
+			</figure>
+			<h2 class="profile-card__name" id="member-{{ member.first_name | lower }}-name">{{ full_name }}</h2>
+			{% if member.title %}<p class="profile-card__role">{{ member.title }}</p>{% endif %}
+			{% if member.position %}<p class="profile-card__position">{{ member.position }}</p>{% endif %}
 		</header>
-		<section class="modal-card-body" tabindex="0">
-			<p class="has-text-weight-semibold mb-3">{{ member.title }}</p>
-			<div class="content"><p>{{ member.profile }}</p></div>
-			<table class="table is-fullwidth is-narrow">
-				<tbody>
-					{% if member.position %}<tr><th scope="row">Position</th><td>{{ member.position }}</td></tr>{% endif %}
-					{% if member.department %}<tr><th scope="row">Department/Lab</th><td>{{ member.department }}</td></tr>{% endif %}
-					{% if member.domains %}<tr><th scope="row">Leads</th><td>{{ member.domains | join(" · ") }}</td></tr>{% endif %}
-					{% if member.ask_me_about %}<tr><th scope="row">Ask me about</th><td>{{ member.ask_me_about }}</td></tr>{% endif %}
-					{% if member.outside_the_lab %}<tr><th scope="row">Outside the lab</th><td>{{ member.outside_the_lab }}</td></tr>{% endif %}
-				</tbody>
-			</table>
+		<section class="modal-card-body profile-card__body" tabindex="0" aria-label="Profile of {{ full_name }}">
+			<h3 class="profile-card__h">About</h3>
+			<p class="profile-card__bio">{{ member.profile }}</p>
+
+			<dl class="profile-card__facts">
+				{% if member.department and member.department[0] != "[" %}
+				<div class="profile-card__fact">
+					<dt><span class="icon" aria-hidden="true"><i class="fas fa-flask"></i></span>Department / Lab</dt>
+					<dd>{{ member.department }}</dd>
+				</div>
+				{% endif %}
+				{% if member.domains %}
+				<div class="profile-card__fact">
+					<dt><span class="icon" aria-hidden="true"><i class="fas fa-compass"></i></span>Leads</dt>
+					<dd><ul class="profile-card__chips">{% for d in member.domains %}<li>{{ d }}</li>{% endfor %}</ul></dd>
+				</div>
+				{% endif %}
+				{% if member.ask_me_about %}
+				<div class="profile-card__fact">
+					<dt><span class="icon" aria-hidden="true"><i class="fas fa-comments"></i></span>Ask me about</dt>
+					<dd><ul class="profile-card__chips">{% for a in member.ask_me_about.split(" · ") %}{% if a and a[0] != "[" %}<li>{{ a }}</li>{% endif %}{% endfor %}</ul></dd>
+				</div>
+				{% endif %}
+				{% if member.outside_the_lab %}
+				<div class="profile-card__fact">
+					<dt><span class="icon" aria-hidden="true"><i class="fas fa-heart"></i></span>Outside the lab</dt>
+					<dd>{{ member.outside_the_lab }}</dd>
+				</div>
+				{% endif %}
+			</dl>
+
+			{% set x_url = member.social_media.x or member.social_media.twitter %}
+			{% if member.social_media.linkedin or x_url or member.social_media.instagram or member.orcid or member.email %}
+			<div class="profile-card__social">
+				{% if member.social_media.linkedin %}<a href="{{ member.social_media.linkedin }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+				{% if x_url %}<a href="{{ x_url }}" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+				{% if member.social_media.instagram %}<a href="{{ member.social_media.instagram }}" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+				{% if member.orcid %}<a href="https://orcid.org/{{ member.orcid }}" aria-label="ORCID" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-orcid"></i></a>{% endif %}
+				{% if member.email %}<a href="mailto:{{ member.email }}" aria-label="Email"><i class="fas fa-envelope"></i></a>{% endif %}
+			</div>
+			{% endif %}
 		</section>
-		<footer class="modal-card-foot"><div class="buttons"><button type="button" class="button">Close</button></div></footer>
+		<footer class="modal-card-foot profile-card__foot"><div class="buttons"><button type="button" class="button">Close</button></div></footer>
 	</div>
 </div>
 {% endif %}{% endfor %}
