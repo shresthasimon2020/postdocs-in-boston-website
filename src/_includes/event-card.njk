@@ -1,0 +1,59 @@
+{# One event card. Expects `event` (from events.yaml) and `event_types`. #}
+{% set etype = event.type | eventType(event_types) %}
+<div class="column is-4-desktop is-6-tablet event-item" data-type="{{ event.type }}">
+	<article class="card event-card">
+		<div class="card-content">
+			<div class="media">
+				<div class="media-left">
+					<div class="event-date" aria-hidden="true">
+						<span class="event-date__month">{{ event.date | eventMonth }}</span>
+						<span class="event-date__day">{{ event.date | eventDay }}</span>
+					</div>
+				</div>
+				<div class="media-content">
+					<span class="tag {{ etype.tag }} mb-2">{{ etype.label }}</span>
+					<h3 class="title is-5 mb-1">{{ event.title }}</h3>
+					<p class="is-size-7">
+						<span class="is-sr-only">{{ event.date | eventMonth }} {{ event.date | eventDay }}, {{ event.date | eventYear }} &middot;</span>
+						{% if event.time %}{{ event.time }}{% endif %}{% if event.venue %} &middot; {{ event.venue }}{% endif %}{% if event.neighborhood %}, {{ event.neighborhood }}{% endif %}
+						{% if event.cost %} &middot; {{ event.cost }}{% endif %}
+					</p>
+				</div>
+			</div>
+			{% if event.summary %}<p class="is-size-6">{{ event.summary }}</p>{% endif %}
+
+			{% if event.agenda %}
+			<details class="mt-3">
+				<summary class="has-text-weight-semibold">Agenda</summary>
+				<ol class="event-agenda">
+					{% for step in event.agenda %}
+					<li><span class="event-agenda__time">{{ step.time }}</span> {{ step.item }}</li>
+					{% endfor %}
+				</ol>
+			</details>
+			{% endif %}
+
+			{% if event.speakers %}
+			<details class="mt-2">
+				<summary class="has-text-weight-semibold">Speakers and hosts</summary>
+				<ul class="mt-2">
+					{% for sp in event.speakers %}
+					<li><strong>{{ sp.name }}</strong>{% if sp.role %}, {{ sp.role }}{% endif %}{% if sp.institution %} ({{ sp.institution }}){% endif %}</li>
+					{% endfor %}
+				</ul>
+			</details>
+			{% endif %}
+
+			{% if event.sponsors %}
+			<p class="is-size-7 mt-3">Made possible by
+				{% for sp in event.sponsors %}{% if sp.url %}<a href="{{ sp.url }}" target="_blank" rel="noopener noreferrer">{{ sp.name }}</a>{% else %}{{ sp.name }}{% endif %}{{ ", " if not loop.last }}{% endfor %}.
+			</p>
+			{% endif %}
+		</div>
+		{% if event.rsvp_url %}
+		<footer class="card-footer">
+			<a href="{{ event.rsvp_url }}" class="card-footer-item" target="_blank" rel="noopener noreferrer">RSVP<span class="is-sr-only"> for {{ event.title }}</span></a>
+		</footer>
+		{% endif %}
+	</article>
+</div>

@@ -1,114 +1,153 @@
 ---
-layout: layouts/base.njk
-title: ""
-permalink: /index.html
+title: "Postdocs in Boston · Boston's postdoc community, beyond the lab"
+description: "A volunteer community run by postdocs, bringing together researchers from Boston's universities, hospitals, institutes and companies to meet, share ideas and grow together."
+permalink: "index.html"
+layout: "layouts/base.njk"
 ---
-{% import "macros.njk" as m %}
-{% set h = home %}
-{% set d = { site: site, photos: photos, events: events, past_events: past_events, rents: rents, team: team } %}
+{% from "macros.njk" import button, modalButton, eyebrow, photo, pastCard %}
 
-<section class="banner home-banner">
-	{{ m.photo(h.welcome.photo, photos) }}
-	<div class="wrap">
-		<div class="eyebrow eyebrow-gold">Welcome</div>
-		<h1>{{ h.welcome.title }}</h1>
-		<p class="lead">{{ h.welcome.text }}</p>
-		<div class="btns">
-			<a class="btn btn-gold" href="#join" data-dialog="join">{{ h.welcome.buttons[0] }}</a>
-			<a class="btn btn-light" href="community.html#social-events">{{ h.welcome.buttons[1] }}</a>
+<!-- ============ HERO ============ -->
+<section class="hero is-medium home-hero" id="home">
+	<div class="hero-body">
+		<div class="container has-text-centered">
+			<img class="hero-logo" src="images/postdocsinboston_logo.png" alt="Logo of Postdocs in Boston" />
+			<h1 class="title is-1 has-text-white mt-4">Boston's postdoc community, <em>beyond</em> the lab.</h1>
+			<p class="subtitle is-4 has-text-white hero-lead">
+				We are a volunteer community run by postdocs. We bring together researchers from Boston's universities, hospitals, institutes and companies to meet, share ideas and grow together.
+			</p>
+			<div class="buttons is-centered mt-5">
+				{{ modalButton("Join us", "join-modal", "fas fa-user-plus", "is-warning is-medium") }}
+				<a class="button is-white is-outlined is-medium" href="events.html#upcoming">
+					<span class="icon" aria-hidden="true"><i class="fas fa-calendar"></i></span>
+					<span>See upcoming events</span>
+				</a>
+			</div>
+			<div class="hero-social">
+				{% for social_media_entry in social_media %}
+				<a href="{{ social_media_entry.url }}" aria-label="{{ social_media_entry.name }}" target="_blank" rel="noopener noreferrer">
+					<span class="icon" aria-hidden="true"><i class="{{ social_media_entry.icon }}"></i></span>
+				</a>
+				{% endfor %}
+			</div>
 		</div>
 	</div>
 </section>
 
-<section class="section">
-	<div class="wrap split">
-		<div>
-			<div class="eyebrow">Who we are</div>
-			<h2>{{ h.why.title }}{{ m.badge(h.why.status) }}</h2>
-			<p>{{ h.why.text }}</p>
-			<div class="btns"><a class="btn btn-navy" href="our-team.html">Meet our team</a></div>
+<!-- ============ PROOF STRIP (numbers come from site.yaml -> stats; empty = hidden) ============ -->
+<section class="section proof-strip py-5">
+	<div class="container">
+		<div class="level is-mobile is-flex-wrap-wrap">
+			{% for stat in site.stats %}{% if stat.value %}
+			<div class="level-item has-text-centered">
+				<div>
+					<p class="title is-2">{{ stat.value }}</p>
+					<p class="heading">{{ stat.label }}</p>
+				</div>
+			</div>
+			{% endif %}{% endfor %}
 		</div>
-		{{ m.photo(h.why.photo, photos) }}
 	</div>
 </section>
 
-<section class="section section-white">
-	<div class="wrap">
-		<div class="eyebrow">Explore</div>
-		<h2>Find your place in the community</h2>
-		<div class="grid g4 mt">
-			{% for x in h.highlights %}
-			<a class="card" href="{{ x.page }}">
-				{{ m.photo(x.photo, photos) }}
-				<div class="body"><h3>{{ x.title }}</h3><p>{{ x.text }}</p><span class="more">Explore →</span></div>
-			</a>
+<!-- ============ WHY WE EXIST (photo: photos.yaml -> home-why) ============ -->
+<section class="section section-light" id="why">
+	<div class="container">
+		<div class="columns is-vcentered">
+			<div class="column is-7">
+				{{ eyebrow("Who we are") }}
+				<h2 class="title is-3">Why we exist</h2>
+				<p>Boston has thousands of postdocs, spread across dozens of institutions. Most of us spend our days in one lab, and many of us arrived from another country without a network. Our institutions do valuable work for their own researchers. We focus on the space in between: meeting the postdoc two buildings away, in another field, at another institution.</p>
+				<div class="buttons mt-4"><a class="button is-primary" href="about.html#the-team">Meet our team</a></div>
+			</div>
+			<div class="column is-5">{{ photo("home-why", photos) }}</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============ WHAT WE DO (cards from programs.yaml) ============ -->
+<section class="section section-dark" id="what-we-do">
+	<div class="container">
+		{{ eyebrow("Explore") }}
+		<h2 class="title is-3">Find your place in the community</h2>
+		<div class="columns is-multiline mt-3">
+			{% for program in programs %}
+			<div class="column is-4-desktop is-6-tablet" data-aos="fade-up">
+				<a class="card program-card" href="{{ program.link }}">
+					<div class="card-image">{{ photo(program.photo, photos) }}</div>
+					<div class="card-content">
+						<p class="program-card__icon" aria-hidden="true"><i class="{{ program.icon }}"></i></p>
+						<h3 class="title is-5">{{ program.title }}</h3>
+						<p>{{ program.summary }}</p>
+					</div>
+				</a>
+			</div>
 			{% endfor %}
 		</div>
 	</div>
 </section>
 
-<section class="section">
-	<div class="wrap">
-		<div class="head-row">
-			<div><div class="eyebrow">Featured events</div><h2>What's coming up</h2></div>
-			<a class="btn btn-ghost" href="community.html#social-events">See all events</a>
+<!-- ============ COMING UP (next three from events.yaml) ============ -->
+<section class="section section-light" id="coming-up">
+	<div class="container">
+		{{ eyebrow("Featured events") }}
+		<h2 class="title is-3">What's coming up</h2>
+		{% set next_events = events | upcoming(3) %}
+		{% if next_events | length %}
+		<div class="columns is-multiline mt-3">
+			{% for event in next_events %}{% include "event-card.njk" %}{% endfor %}
 		</div>
-		<div class="mt">{{ m.eventCards(events.events, site) }}</div>
-	</div>
-</section>
-
-<section class="section section-white">
-	<div class="wrap">
-		<div class="head-row">
-			<div><div class="eyebrow">Past events</div><h2>What we've done so far</h2></div>
-			<a class="btn btn-ghost" href="community.html#past-events">See past events</a>
+		{% else %}
+		<div class="notification is-light empty-state">
+			<p>New events are on the way. Join the community and you'll be the first to hear.</p>
 		</div>
-		{{ m.pastCards(past_events.items, photos) }}
+		{% endif %}
+		<div class="buttons mt-4"><a class="button is-primary is-outlined" href="events.html">See all events</a></div>
 	</div>
 </section>
 
-<section class="section">
-	<div class="wrap grid g2">
-		<a class="card" href="research.html">
-			{{ m.photo("home-card-research", photos) }}
-			<div class="body"><div class="eyebrow">Research collaboration</div><h3>Find the expertise you're missing</h3><p>Short research talks, interdisciplinary projects and mentoring across institutions.</p><span class="more">Collaborate →</span></div>
-		</a>
-		<a class="card" href="careers.html">
-			{{ m.photo("home-card-careers", photos) }}
-			<div class="body"><div class="eyebrow">Careers &amp; entrepreneurship</div><h3>See where a postdoc can lead</h3><p>Academic and industry paths, leadership, startups and translational research.</p><span class="more">Explore careers →</span></div>
-		</a>
+<!-- ============ PAST EVENTS (past_events.yaml) ============ -->
+{% if past_events | length %}
+<section class="section section-dark" id="past">
+	<div class="container">
+		{{ eyebrow("Past events") }}
+		<h2 class="title is-3">What we've done so far</h2>
+		<div class="columns is-multiline mt-3">
+			{% for e in past_events | newestFirst %}{{ pastCard(e) }}{% endfor %}
+		</div>
+		<div class="buttons mt-4"><a class="button is-primary is-outlined" href="events.html#past-events">See past events</a></div>
 	</div>
 </section>
+{% endif %}
 
-<section class="section section-white">
-	<div class="wrap">
-		<div class="band">
-			<div>
-				<div class="eyebrow eyebrow-gold">Coming to Boston?</div>
-				<h2>Moving here for a postdoc?</h2>
+<!-- ============ COMING TO BOSTON ============ -->
+<section class="section section-light">
+	<div class="container">
+		<div class="columns is-vcentered">
+			<div class="column is-7">
+				{{ eyebrow("Coming to Boston?") }}
+				<h2 class="title is-3">Moving here for a postdoc?</h2>
 				<p>Neighborhoods, living costs, your first 90 days, and a place to ask other postdocs your questions.</p>
 			</div>
-			<div class="btns btns-end">
-				<a class="btn btn-gold" href="coming-to-boston.html">Read the guide</a>
-				<a class="btn btn-light" href="coming-to-boston.html#ask">Ask a Postdoc</a>
+			<div class="column is-5">
+				<div class="buttons is-right">
+					<a class="button is-primary" href="coming-to-boston.html">Read the guide</a>
+					<a class="button is-primary is-outlined" href="coming-to-boston.html#ask">Ask a Postdoc</a>
+				</div>
 			</div>
 		</div>
 	</div>
 </section>
 
-<section class="section section-white pt-0">
-	<div class="wrap">
-		<div class="band gold">
-			<div>
-				<div class="eyebrow">{{ h.join.title }}</div>
-				<h2>Come for an evening. Stay for the community.</h2>
-				<p>{{ h.join.text }}</p>
-			</div>
-			<div class="btns btns-end">
-				<a class="btn btn-navy" href="#join" data-dialog="join">{{ h.join.buttons[0] }}</a>
-				<a class="btn btn-ghost" href="our-team.html#join-team">{{ h.join.buttons[1] }}</a>
-			</div>
+<!-- ============ JOIN ============ -->
+<section class="section cta-band" id="join">
+	<div class="container has-text-centered">
+		{{ eyebrow("Join the community") }}
+		<h2 class="title is-3 has-text-white">Come for an evening. Stay for the community.</h2>
+		<p class="has-text-white">Joining is free. You'll get invitations to our events and occasional news. Want to help organize? Tick the volunteer box when you join.</p>
+		<div class="buttons is-centered mt-4">
+			{{ modalButton("Join for free", "join-modal", "fas fa-user-plus", "is-warning is-medium") }}
+			<a class="button is-white is-outlined is-medium" href="about.html#join-team">Volunteer with us</a>
 		</div>
-		<p class="center mt">Are you an institution, company or founder? <a href="partner-with-us.html">Partner with us →</a></p>
+		<p class="has-text-white mt-4">Are you an institution, company or founder? <a class="has-text-warning" href="partner-with-us.html">Partner with us →</a></p>
 	</div>
 </section>

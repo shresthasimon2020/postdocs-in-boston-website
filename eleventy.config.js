@@ -3,7 +3,7 @@ const markdownIt = require("markdown-it");
 const md = new markdownIt();
 
 function escapeHtml(value) {
-	return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+	return String(value || "").replace(/[&<>"']/g, (c) => ({
 		"&": "&amp;",
 		"<": "&lt;",
 		">": "&gt;",
@@ -13,26 +13,58 @@ function escapeHtml(value) {
 }
 
 module.exports = function (eleventyConfig) {
-	// _data/*.yaml -> global data, keyed by file name (pages/community.yaml -> pages.community).
+	// _data/*.yaml -> global data (team, partners), keyed by filename.
 	eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
 	eleventyConfig.addDataExtension("md", (contents) => md.render(contents));
 
+	// eleventyConfig.setInputDirectory("src");
+	// eleventyConfig.setOutputDirectory("dist");
 	eleventyConfig.addPassthroughCopy("src/css");
 	eleventyConfig.addPassthroughCopy("src/js");
 	eleventyConfig.addPassthroughCopy("src/images");
-	eleventyConfig.addPassthroughCopy({ "src/images/favicon.png": "favicon.png" });
 
-	// Content text: escape it, then turn **bold** into <strong>.
+	// Default avatar when a team member has no photo: a DiceBear "landscape"
+	// avatar, seeded from name + ORCID so it's stable across rebuilds but
+	// changes if either one does.
+	eleventyConfig.addFilter("avatarUrl", function (member) {
+		if (member.avatar) return member.avatar;
+		const seed = member.orcid ? `${member.first_name}-${member.orcid}` : member.first_name;
+		return `https://api.dicebear.com/10.x/landscape/svg?seed=${encodeURIComponent(seed)}`;
+	});
+
+	// Event helpers. Dates in YAML are "YYYY-MM-DD" strings.
+	const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+	const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+	const toDateString = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || ""));
+
+	// Upcoming events only (today or later), soonest first. Optional limit.
+	eleventyConfig.addFilter("upcoming", function (events, limit) {
+		const today = new Date().toISOString().slice(0, 10);
+		const list = (events || [])
+			.filter((e) => toDateString(e.date) >= today)
+			.sort((a, b) => toDateString(a.date).localeCompare(toDateString(b.date)));
+		return limit ? list.slice(0, limit) : list;
+	});
+
+	// Newest first, for past events.
+	eleventyConfig.addFilter("newestFirst", function (events) {
+		// Events with no date yet ("") go last.
+		return [...(events || [])].sort((a, b) => (toDateString(b.date) || "0").localeCompare(toDateString(a.date) || "0"));
+	});
+
+	eleventyConfig.addFilter("eventDay", (d) => String(Number(toDateString(d).slice(8, 10))));
+	eleventyConfig.addFilter("eventMonth", (d) => MONTHS[Number(toDateString(d).slice(5, 7)) - 1] || "");
+	eleventyConfig.addFilter("eventYear", (d) => toDateString(d).slice(0, 4));
+
+	// Text with **bold** -> HTML (escaped first, so it is safe).
 	eleventyConfig.addFilter("md", (text) =>
-		escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-	);
-	// "**Week 1:** Do this" -> "Week 1"
-	eleventyConfig.addFilter("plainLabel", (text) =>
-		String(text || "").split(":")[0].replace(/\*\*/g, "")
+		String(text ?? "")
+			.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
+			.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
 	);
 
-	// Photo spot -> { src, alt, sample }. Uses your own file when set,
-	// otherwise the placeholder (marked "Sample photo").
+	// A photo spot from photos.yaml -> { src, alt, sample }.
+	// Your own file when `file` is set, otherwise the placeholder (tagged "Sample photo").
 	eleventyConfig.addFilter("photo", function (key, photos) {
 		const p = (photos || {})[key];
 		if (!p) return null;
@@ -41,35 +73,23 @@ module.exports = function (eleventyConfig) {
 		return null;
 	});
 
-	// Button link spec -> { href, kind }.
-	//   "join"            -> opens the Join form
-	//   "form:<name>"     -> opens that form
-	//   "#id"             -> jumps to a section on this page
-	//   "links.<name>"    -> a link from site.yaml (empty = "coming soon")
-	//   anything else     -> used as a normal link
-	eleventyConfig.addFilter("buttonLink", function (spec, site) {
-		site = site || {};
-		spec = String(spec || "join");
-		if (spec === "join") return { href: "#join", dialog: "join" };
-		if (spec.startsWith("form:")) return { href: "#" + spec.slice(5), dialog: spec.slice(5) };
-		if (spec.startsWith("links.")) {
-			const url = (site.links || {})[spec.slice(6)];
-			return url ? { href: url, external: true } : { href: "#soon", dialog: "soon" };
-		}
-		return { href: spec };
+	// Display date for a past event: date_label if set, else "Month D, YYYY".
+	eleventyConfig.addFilter("eventLongDate", function (e) {
+		if (e.date_label) return e.date_label;
+		const d = toDateString(e.date);
+		return d ? `${MONTHS_LONG[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}` : "";
 	});
 
-	eleventyConfig.addFilter("allSections", (p) =>
-		p.groups ? p.groups.flatMap((g) => g.sections) : p.sections || []
-	);
-	eleventyConfig.addFilter("initial", (name) => String(name || "?").trim()[0]);
-	eleventyConfig.addFilter("findSection", (sections, key) => (sections || []).find((s) => s[key]));
+	// Look up an event type (label + color) by id from event_types.yaml.
+	eleventyConfig.addFilter("eventType", function (id, types) {
+		return (types || []).find((t) => t.id === id) || { label: id, tag: "is-light" };
+	});
 
 	return {
 		dir: {
 			input: "src",
 			output: "dist",
 		},
-		markdownTemplateEngine: false,
+		markdownTemplateEngine: "false",
 	};
 };

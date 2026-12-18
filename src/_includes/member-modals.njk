@@ -1,0 +1,26 @@
+{# "View profile" pop-ups for the board, from team.yaml (profile, position, department, ask_me_about). #}
+{% for member in team %}{% if member.profile %}
+<div id="member-{{ member.first_name | lower }}-modal" class="modal">
+	<div class="modal-background"></div>
+	<div class="modal-card">
+		<header class="modal-card-head">
+			<h2 class="modal-card-title">{{ member.first_name }} {{ member.last_name }}</h2>
+			<button class="delete" aria-label="close"></button>
+		</header>
+		<section class="modal-card-body" tabindex="0">
+			<p class="has-text-weight-semibold mb-3">{{ member.title }}</p>
+			<div class="content"><p>{{ member.profile }}</p></div>
+			<table class="table is-fullwidth is-narrow">
+				<tbody>
+					{% if member.position %}<tr><th scope="row">Position</th><td>{{ member.position }}</td></tr>{% endif %}
+					{% if member.department %}<tr><th scope="row">Department/Lab</th><td>{{ member.department }}</td></tr>{% endif %}
+					{% if member.domains %}<tr><th scope="row">Leads</th><td>{{ member.domains | join(" · ") }}</td></tr>{% endif %}
+					{% if member.ask_me_about %}<tr><th scope="row">Ask me about</th><td>{{ member.ask_me_about }}</td></tr>{% endif %}
+					{% if member.outside_the_lab %}<tr><th scope="row">Outside the lab</th><td>{{ member.outside_the_lab }}</td></tr>{% endif %}
+				</tbody>
+			</table>
+		</section>
+		<footer class="modal-card-foot"><div class="buttons"><button type="button" class="button">Close</button></div></footer>
+	</div>
+</div>
+{% endif %}{% endfor %}

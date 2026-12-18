@@ -1,0 +1,37 @@
+<!-- Begin Join Modal -->
+{% from "macros.njk" import button %}
+<div id="join-modal" class="modal">
+	<div class="modal-background"></div>
+	<div class="modal-card">
+		<header class="modal-card-head">
+			<h2 class="modal-card-title">Join {{ site.name }}</h2>
+			<button class="delete" aria-label="close"></button>
+		</header>
+		<section class="modal-card-body">
+			<div class="content">
+				<p><strong>Free, two minutes, and you can unsubscribe anytime.</strong></p>
+				<p>Members get event invitations, the community newsletter and access to the Collab Exchange, mentorship matching and Lab Notes.</p>
+				<ul>
+					<li>Open to postdocs at any Boston-area university, hospital, institute or company</li>
+					<li>Incoming postdocs and graduate students planning a Boston postdoc are welcome too</li>
+				</ul>
+			</div>
+			<div class="buttons">
+				{{ button("Join the community", site.links.join_form, "fas fa-user-plus", "is-primary", true) }}
+				{{ button("Join WhatsApp", site.links.whatsapp, "fa-brands fa-whatsapp", "is-success is-outlined", true) }}
+				{{ button("Newsletter only", site.links.mailing_list, "fas fa-envelope", "is-primary is-outlined", true) }}
+			</div>
+			{% if not site.links.join_form %}
+			<p class="is-size-7 has-text-grey">Sign-up opens soon. Meanwhile, follow us on
+				{% for s in social_media %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>{{ " or " if not loop.last }}{% endfor %}.
+			</p>
+			{% endif %}
+		</section>
+		<footer class="modal-card-foot">
+			<div class="buttons">
+				<button type="button" class="button">Close</button>
+			</div>
+		</footer>
+	</div>
+</div>
+<!-- End Join Modal -->

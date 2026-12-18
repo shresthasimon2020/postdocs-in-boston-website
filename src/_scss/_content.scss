@@ -1,0 +1,454 @@
+// Styles for the multi-page content (Home, Events, For Postdocs,
+// Coming to Boston, Partner With Us, About).
+@use 'sass:color';
+@use 'variables' as *;
+
+// Accessibility: visible "skip to main content" link for keyboard users.
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  background: $color-gold;
+  color: $color-navy;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+}
+
+// Top menu
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+
+  .site-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    img {
+      max-height: 2.25rem;
+      margin-right: 0.5rem;
+    }
+  }
+
+  .navbar-item.is-active {
+    box-shadow: inset 0 -3px 0 $color-gold;
+  }
+}
+
+// Small uppercase label above headlines
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: color.adjust($color-gold, $lightness: -26%);
+  margin-bottom: 0.5rem;
+
+  .hero & {
+    color: $color-gold;
+  }
+}
+
+// Headlines: one italic word for emphasis
+.title em {
+  font-style: italic;
+  color: inherit;
+}
+
+.home-hero {
+  .hero-logo {
+    max-width: 220px;
+    max-height: 22vh;
+  }
+
+  .hero-lead {
+    max-width: 760px;
+    margin: 1rem auto 0;
+    line-height: 1.5;
+  }
+}
+
+.page-header {
+  .hero-body {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+
+  .subtitle {
+    max-width: 760px;
+    line-height: 1.5;
+  }
+}
+
+.section-light {
+  background-color: $color-white;
+}
+
+.proof-strip {
+  background: $color-whitesmoke;
+
+  .title {
+    color: $color-navy;
+  }
+}
+
+.audience-tile {
+  display: block;
+  height: 100%;
+  border-top: 4px solid $color-gold;
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  color: inherit;
+
+  .icon {
+    color: $color-navy;
+    margin-bottom: 0.5rem;
+  }
+
+  &:hover,
+  &:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 28, 65, 0.15);
+  }
+
+  .audience-tile__cta {
+    margin-top: 0.75rem;
+    font-weight: 700;
+    color: $color-navy;
+  }
+}
+
+.program-card__icon {
+  font-size: 1.6rem;
+  color: color.adjust($color-gold, $lightness: -10%);
+  margin-bottom: 0.5rem;
+}
+
+.step-box {
+  height: 100%;
+
+  .step-box__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: $color-navy;
+    color: $color-white;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.example-list,
+.check-list,
+.checklist,
+.lab-notes__list {
+  list-style: none;
+  margin-left: 0;
+
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  li::before {
+    position: absolute;
+    left: 0;
+    color: color.adjust($color-gold, $lightness: -10%);
+    font-weight: 700;
+  }
+}
+
+.example-list li::before { content: "\201C"; }
+.check-list li::before,
+.checklist li::before { content: "\2713"; }
+.lab-notes__list li::before { content: "\266A"; }
+
+// Events
+.event-card {
+  .event-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 3.5rem;
+    padding: 0.35rem 0;
+    border-radius: 8px;
+    background: $color-navy;
+    color: $color-white;
+    line-height: 1.1;
+
+    .event-date__month {
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: $color-gold;
+    }
+
+    .event-date__day {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+  }
+
+  .event-agenda {
+    margin: 0.5rem 0 0 1rem;
+
+    .event-agenda__time {
+      font-weight: 700;
+      margin-right: 0.35rem;
+    }
+  }
+}
+
+.event-filters {
+  .event-filter {
+    cursor: pointer;
+    border: none;
+
+    &.is-selected {
+      box-shadow: 0 0 0 2px $color-navy;
+    }
+  }
+}
+
+.empty-state {
+  border-left: 4px solid $color-gold;
+}
+
+.story-quote {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-style: italic;
+  border-left: 4px solid $color-gold;
+  padding-left: 1rem;
+}
+
+.mission-statement {
+  line-height: 1.5;
+  color: $color-navy;
+  font-weight: 500;
+}
+
+// Lab Notes gets its own warm look
+.lab-notes {
+  background: linear-gradient(135deg, color.adjust($color-gold, $lightness: 38%), color.adjust($color-gold, $lightness: 28%));
+
+  .lab-notes__art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    border-radius: 12px;
+    background: $color-navy;
+    color: $color-gold;
+    font-size: 6rem;
+  }
+}
+
+.package-card .card-header {
+  background: $color-navy;
+
+  .card-header-title {
+    color: $color-white;
+  }
+}
+
+.institution-tag {
+  background: $color-whitesmoke;
+  color: $color-navy;
+
+  &:hover {
+    background: $color-gold;
+  }
+}
+
+// Full-width navy call-to-action band
+.cta-band {
+  background: $color-navy;
+
+  a:not(.button) {
+    color: $color-gold;
+  }
+}
+
+.footer {
+  width: auto;
+
+  .footer-heading {
+    color: $color-gold;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  ul li {
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-social a i {
+    padding: 0 12px 0 0;
+  }
+
+  .footer-rule {
+    background: rgba(255, 255, 255, 0.2);
+    height: 1px;
+  }
+}
+
+// Links inside sentences are underlined so they don't rely on color alone.
+main p a:not(.button):not(.tag),
+main li a:not(.button):not(.tag) {
+  text-decoration: underline;
+}
+
+// ---------------------------------------------------------------------------
+// Added with the full content draft (Open Mic, past events, photo spots, forms)
+// ---------------------------------------------------------------------------
+
+// Photo spots (photos.yaml). "Sample photo" marks a placeholder still to replace.
+.photo-spot {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(14, 25, 80, 0.15);
+
+  img { object-fit: cover; }
+
+  .photo-spot__tag {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: $color-white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+}
+.card-image .photo-spot { border-radius: 0; box-shadow: none; }
+
+// Empty gallery spots on past-event pages.
+.photo-placeholder {
+  border: 2px dashed color.adjust($color-navy, $lightness: 45%);
+  border-radius: 8px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+// Cards that are whole links (What we do, past events).
+a.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  transition: transform 0.15s ease-in-out;
+
+  &:hover { transform: translateY(-3px); }
+  .card-footer { margin-top: auto; }
+  .card-footer-item { color: $color-navy; font-weight: 600; }
+}
+
+.past-card__cover {
+  background: $color-navy;
+  color: $color-white;
+  padding: 1.25rem 1.5rem;
+
+  .past-card__date {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $color-gold;
+    margin-top: 0.5rem;
+  }
+}
+
+.event-facts .heading { color: $color-navy; }
+
+.initial-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: $color-gold;
+  color: $color-navy;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+// Lab Notes category tiles (For Postdocs).
+.lab-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+
+  @media (max-width: 1023px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 599px) { grid-template-columns: 1fr; }
+}
+.lab {
+  display: block;
+  text-align: left;
+  font: inherit;
+  background: $color-white;
+  border: 1px solid color.adjust($color-navy, $lightness: 70%);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  color: inherit;
+
+  &:hover { border-color: $color-gold; box-shadow: 0 5px 20px rgba(14, 25, 80, 0.12); }
+  strong { display: block; color: $color-navy; margin: 0.25rem 0; }
+  span { font-size: 0.9rem; }
+  .lab__icon { color: color.adjust($color-gold, $lightness: -15%); font-size: 1.3rem; }
+}
+
+// "Your first 90 days" timeline (Coming to Boston).
+.timeline {
+  list-style: none;
+  border-left: 3px solid $color-gold;
+  margin: 1rem 0 0 0.5rem;
+  padding-left: 1.5rem;
+
+  li { position: relative; margin-bottom: 1.25rem; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: -2.1rem;
+    top: 0.35rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: $color-navy;
+    border: 3px solid $color-gold;
+  }
+}
+
+// Section headings that open a group (Community, Research, Careers...).
+.group-head { padding-top: 3rem; padding-bottom: 3rem; }
+
+.pib-form-wrap { margin-top: 1.5rem; max-width: 720px; }
+.cta-band .eyebrow { color: $color-gold; }
+.modal-card-body a:not(.button) { text-decoration: underline; }
+// Space between paragraphs and lists inside content columns.
+.section .column > p:not(:last-child),
+.section .column > ul:not(:last-child),
+.section .column > ol:not(:last-child) { margin-bottom: 0.85rem; }

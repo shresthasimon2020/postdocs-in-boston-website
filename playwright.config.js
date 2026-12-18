@@ -16,7 +16,7 @@ module.exports = defineConfig({
 	],
 	// Build the site (Sass + 11ty) and serve dist/ for the tests.
 	webServer: {
-		command: `npm run sass && npx eleventy --serve --port=${PORT}`,
+		command: `npm run sass:build && npx eleventy --serve --port=${PORT}`,
 		url: `http://localhost:${PORT}`,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120 * 1000,

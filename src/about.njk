@@ -1,0 +1,104 @@
+---
+title: "About · Our Team · Postdocs in Boston"
+description: "Meet the volunteer board behind Postdocs in Boston, how we work, our community guidelines and how to join the team."
+permalink: "about.html"
+layout: "layouts/base.njk"
+---
+{% from "macros.njk" import button, modalButton, eyebrow, photo, formStart, formEnd, field, selectField %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="hero is-small page-header">
+	<div class="hero-body">
+		<div class="container">
+			{{ eyebrow("About") }}
+			<h1 class="title is-2 has-text-white">Our Team</h1>
+			<p class="subtitle is-5 has-text-white">Postdocs in Boston is led by a volunteer board of five researchers and professionals from across the Boston research community.</p>
+			<div class="buttons mt-4">
+				{{ modalButton("Join the community", "join-modal", "fas fa-user-plus", "is-warning") }}
+			</div>
+			<nav class="tags mt-4 page-jump" aria-label="On this page">
+				<a class="tag is-medium is-white is-rounded" href="#meet">Meet the Team</a>
+				<a class="tag is-medium is-white is-rounded" href="#the-team">Board Members</a>
+				<a class="tag is-medium is-white is-rounded" href="#how-we-work">How We Work</a>
+				<a class="tag is-medium is-white is-rounded" href="#guidelines">Community Guidelines</a>
+				<a class="tag is-medium is-white is-rounded" href="#join-team">Join Our Team</a>
+			</nav>
+		</div>
+	</div>
+</section>
+
+<!-- ============ MEET THE TEAM ============ -->
+<section class="section section-light" id="meet">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Meet the Team</h2>
+			<p>Postdocs in Boston is led by a volunteer board of five researchers and professionals from across the Boston research community. Each board member brings different experiences, perspectives, and expertise while leading an area of our work.</p>
+			<p>We started this community because we believe postdoctoral researchers deserve opportunities to connect beyond their individual labs and institutions. Together, we are building a more connected, supportive, and collaborative research community across Boston, with the help and participation of our members.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ BOARD MEMBERS ============ -->
+<section class="section section-dark" id="the-team">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Board Members</h2>
+		</div></div>
+		<div class="columns is-multiline is-centered mt-4">
+			{% for member in team %}{% include "team-card.njk" %}{% endfor %}
+		</div>
+	</div>
+</section>
+
+<!-- ============ HOW WE WORK ============ -->
+<section class="section section-light" id="how-we-work">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">How We Work</h2>
+			<p>Each board member leads a specific area of the organization and manages its day-to-day activities. Decisions that affect the broader organization, including new initiatives, partnerships, and resource allocation, are made collectively by the board.</p>
+			<p>As a volunteer-led organization, we value transparency, shared responsibility, and continuity. We document our work and processes so that new volunteers and future board members can contribute and build on what has already been established.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ OUR COMMUNITY GUIDELINES ============ -->
+<section class="section section-dark" id="guidelines">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Our Community Guidelines</h2>
+			<p>Postdocs in Boston is a welcoming space for researchers from different backgrounds, disciplines, and institutions to connect, share experiences, and support one another.</p>
+			<p>We ask all members, guests, and participants to:</p>
+			<ul class="checklist">
+				<li><strong>Be respectful:</strong> Treat everyone with kindness. Respect different backgrounds, opinions, and experiences.</li>
+				<li><strong>Be inclusive:</strong> Help create an environment where everyone feels welcome and comfortable participating.</li>
+				<li><strong>Respect privacy:</strong> Do not share personal conversations, photographs, recordings, or private information without permission.</li>
+				<li><strong>Share responsibly:</strong> Give credit to others and do not share confidential or unpublished research without authorization.</li>
+				<li><strong>Keep it professional:</strong> Avoid harassment, discrimination, bullying, unsolicited advertising, and inappropriate behavior.</li>
+				<li><strong>Participate positively:</strong> Support fellow researchers, exchange ideas, and contribute to a friendly community.</li>
+			</ul>
+			<p>Photography, interviews, and recordings for public content require appropriate permission.</p>
+			<p>Postdocs in Boston reserves the right to remove inappropriate content or restrict participation when these guidelines are not followed.</p>
+			<p><strong>Our goal is simple: respect one another, support one another, and build a community where everyone belongs.</strong></p>
+		</div></div>
+		<div class="columns"><div class="column is-9">
+			<p class="is-size-7">{{ site.scope_full }}</p>
+			<p>{% if site.email.conduct %}Report concerns to <a href="mailto:{{ site.email.conduct }}">{{ site.email.conduct }}</a>.{% else %}Report concerns to any organizer or through our <a href="#contact-form-modal" class="js-modal-trigger" data-target="contact-form-modal">contact form</a>.{% endif %}</p>
+		</div>
+	</div>
+</section>
+
+<!-- ============ JOIN OUR TEAM ============ -->
+<section class="section section-light" id="join-team">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Join Our Team</h2>
+			<p>A strong community is built by the people who participate in it. We're always happy to welcome postdocs who want to get involved and contribute their ideas and skills.</p>
+			<p>You don't need to be a board member to make a difference. You can help organize events, share your research or career story, contribute to our social media, or serve as a point of contact for postdocs at your institution.</p>
+			<p>Whether you have a few hours to spare or want to take on a more active role, we'd love to hear from you.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ modalButton("Volunteer With Us", "join-modal", "", "is-primary") }}
+		</div>
+	</div>
+</section>
+

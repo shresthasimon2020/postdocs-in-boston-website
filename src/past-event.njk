@@ -1,64 +1,107 @@
 ---
-layout: layouts/base.njk
 pagination:
-  data: past_events.items
+  data: past_events
   size: 1
   alias: e
-permalink: "/past-event-{{ e.id }}.html"
+permalink: "past-event-{{ e.id }}.html"
+layout: "layouts/base.njk"
 eleventyComputed:
-  title: "{{ e.title }}"
+  title: "{{ e.title }} · Postdocs in Boston"
   description: "{{ e.summary }}"
 ---
-{# One page per past event. Text and photos: src/_data/past_events.yaml #}
-{% import "macros.njk" as m %}
+{# One story page per past event. All text and photos: src/_data/past_events.yaml #}
+{% from "macros.njk" import modalButton, eyebrow %}
 
-<section class="section">
-	<div class="wrap narrow">
-		<p><a href="community.html#past-events">← All past events</a></p>
-		{{ m.peCover(e, photos) }}
-		<h1 class="pe-title">{{ e.title }}</h1>
-		<p class="lead-dark">{{ e.summary }}</p>
-		<dl class="facts">
-			<dt>Date</dt><dd>{{ e.date }}</dd>
-			<dt>Location</dt><dd>{{ e.place }}</dd>
-			<dt>Event focus</dt><dd>{{ e.focus }}</dd>
-			<dt>Attendance</dt><dd>{{ e.attendance }}</dd>
-			{% if e.sponsor %}<dt>Sponsor</dt><dd>{{ e.sponsor }}</dd>{% endif %}
-		</dl>
+<!-- ============ PAGE HEADER ============ -->
+<section class="hero is-small page-header">
+	<div class="hero-body">
+		<div class="container">
+			{{ eyebrow("Past event · " + e.type) }}
+			<h1 class="title is-2 has-text-white">{{ e.title }}</h1>
+			<p class="subtitle is-5 has-text-white">{{ e.summary }}</p>
+			<nav class="tags mt-4 page-jump" aria-label="Back">
+				<a class="tag is-medium is-white is-rounded" href="events.html#past-events">← All past events</a>
+			</nav>
+		</div>
+	</div>
+</section>
 
-		{% for b in e.story %}<h2 class="h3">{{ b.h }}</h2>{% for t in b.body %}<p>{{ t | md | safe }}</p>{% endfor %}{% endfor %}
+<section class="section section-light">
+	<div class="container">
+		<div class="columns">
+			<div class="column is-8">
+				{% if e.photo %}<figure class="image is-16by9 mb-5"><img src="{{ e.photo }}" alt="{{ e.photo_alt }}" /></figure>{% endif %}
+				<div class="content">
+					{% for b in e.story %}<h2>{{ b.h }}</h2>{% for t in b.body %}<p>{{ t | md | safe }}</p>{% endfor %}{% endfor %}
+				</div>
+			</div>
+			<div class="column is-4">
+				<div class="box event-facts">
+					<p class="heading">Date</p><p class="mb-3">{{ e | eventLongDate }}</p>
+					<p class="heading">Location</p><p class="mb-3">{{ e.place }}</p>
+					{% if e.focus %}<p class="heading">Event focus</p><p class="mb-3">{{ e.focus }}</p>{% endif %}
+					{% if e.attendance %}<p class="heading">Attendance</p><p class="mb-3">{{ e.attendance }}</p>{% endif %}
+					{% if e.sponsor %}<p class="heading">Sponsor</p><p>{{ e.sponsor }}</p>{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
 
-		{% if e.speakers %}
-		<h2 class="h3">{{ e.speakersTitle }}</h2>
-		<div class="pe-speakers">
+{% if e.speakers %}
+<section class="section section-dark">
+	<div class="container">
+		<h2 class="title is-3">{{ e.speakers_title or "Speakers" }}</h2>
+		<div class="columns is-multiline">
 			{% for p in e.speakers %}
-			<div class="pe-sp">
-				{% if p.photo %}<img class="avatar avatar-sm" src="{{ p.photo }}" alt="" />{% else %}<span class="avatar avatar-sm" aria-hidden="true">{{ p.name | initial }}</span>{% endif %}
-				<div><strong>{{ p.name }}</strong><div class="pe-sptitle">{{ p.title }}</div><p>{{ p.message }}</p></div>
+			<div class="column is-6">
+				<div class="card"><div class="card-content">
+					<div class="media">
+						<div class="media-left">
+							{% if p.photo %}<figure class="image is-64x64"><img class="is-rounded" src="{{ p.photo }}" alt="" /></figure>
+							{% else %}<span class="initial-avatar" aria-hidden="true">{{ p.name | first }}</span>{% endif %}
+						</div>
+						<div class="media-content">
+							<p class="title is-5">{{ p.name }}</p>
+							<p class="subtitle is-6">{{ p.title }}</p>
+						</div>
+					</div>
+					<p>{{ p.message }}</p>
+				</div></div>
 			</div>
 			{% endfor %}
 		</div>
+	</div>
+</section>
+{% endif %}
+
+<section class="section section-light">
+	<div class="container">
+		{% if e.after %}
+		<div class="columns"><div class="column is-8"><div class="content">
+			{% for b in e.after %}<h2>{{ b.h }}</h2>{% for t in b.body %}<p>{{ t | md | safe }}</p>{% endfor %}{% endfor %}
+		</div></div></div>
 		{% endif %}
+		{% if e.highlight %}<div class="notification is-warning is-light"><strong>What made it special:</strong> {{ e.highlight }}</div>{% endif %}
 
-		{% for b in e.after %}<h2 class="h3">{{ b.h }}</h2>{% for t in b.body %}<p>{{ t | md | safe }}</p>{% endfor %}{% endfor %}
-
-		{% if e.highlight %}<div class="pe-hl"><strong>What made it special:</strong> {{ e.highlight }}</div>{% endif %}
-
-		<h2 class="h3">Photo gallery</h2>
-		<div class="pe-gallery">
+		<h2 class="title is-3 mt-5">Photo gallery</h2>
+		<div class="columns is-multiline">
 			{% for g in e.gallery %}
-			{% if g.file %}
-			<figure class="pe-photo"><img src="{{ g.file }}" alt="{{ g.alt or g.caption }}" loading="lazy" />{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
-			{% else %}
-			<div class="pe-ph"><span aria-hidden="true">📷</span><span>[Insert: {{ g.caption }}]</span></div>
-			{% endif %}
+			<div class="column is-4">
+				{% if g.file %}
+				<figure class="image is-4by3"><img src="{{ g.file }}" alt="{{ g.alt or g.caption }}" loading="lazy" /></figure>
+				<p class="is-size-7 mt-1">{{ g.caption }}</p>
+				{% else %}
+				<div class="photo-placeholder"><i class="fas fa-camera" aria-hidden="true"></i><span>[Insert: {{ g.caption }}]</span></div>
+				{% endif %}
+			</div>
 			{% endfor %}
 		</div>
-		{% if e.note %}<p class="note">{{ e.note }}</p>{% endif %}
+		{% if e.note %}<p class="is-size-7 mt-3">{{ e.note }}</p>{% endif %}
 
-		<div class="btns mt">
-			<a class="btn btn-navy" href="#join" data-dialog="join">Join Our Community</a>
-			<a class="btn btn-ghost" href="community.html#past-events">Back to events</a>
+		<div class="buttons mt-5">
+			{{ modalButton("Join Our Community", "join-modal", "fas fa-user-plus", "is-primary") }}
+			<a class="button is-primary is-outlined" href="events.html#past-events">Back to events</a>
 		</div>
 	</div>
 </section>

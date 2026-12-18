@@ -1,0 +1,41 @@
+# Neighborhood table on the Coming to Boston page.
+# Average asking rents. Source (shown under the table, change it when you update the numbers):
+#   Spot Easy, Boston Rental Market Report, November 2026 (published 3 December 2026). Average asking rents for listed apartments; actual rents vary.
+#   https://www.spoteasy.com/blog/boston-rental-prices-by-neighborhood
+# Schema: area, rent_1br, rent_2br, transit, close_to
+
+- area: Cambridge
+  rent_1br: $2,851
+  rent_2br: $3,587
+  transit: Red Line, buses
+  close_to: Kendall/MIT, Harvard, Broad
+- area: Somerville
+  rent_1br: $2,408
+  rent_2br: $3,178
+  transit: Red and Green Lines, buses
+  close_to: Cambridge, Tufts (Medford)
+- area: Brookline
+  rent_1br: $3,039
+  rent_2br: $3,644
+  transit: Green Line (C, D)
+  close_to: Longwood Medical Area
+- area: Allston / Brighton
+  rent_1br: $2,363 / $2,390
+  rent_2br: $3,013 / $2,928
+  transit: Green Line (B), buses
+  close_to: BU, Longwood (by bus)
+- area: Fenway / Mission Hill
+  rent_1br: $2,889 / $2,694
+  rent_2br: $3,502 / $3,069
+  transit: Green Line (D, E), buses
+  close_to: Longwood Medical Area
+- area: Jamaica Plain
+  rent_1br: $2,355
+  rent_2br: $2,993
+  transit: Orange Line, buses
+  close_to: Longwood Medical Area
+- area: Dorchester
+  rent_1br: $2,388
+  rent_2br: $2,778
+  transit: Red Line, buses
+  close_to: BU Medical Campus, downtown

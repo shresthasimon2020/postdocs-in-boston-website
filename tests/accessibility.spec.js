@@ -10,17 +10,18 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 // skips hidden content, so modals have to be shown to be checked).
 const SCANS = [
 	{ name: "home", path: "/" },
-	{ name: "join-dialog", path: "/", modal: "dlg-join" },
-	{ name: "community", path: "/community.html" },
-	{ name: "lab-notes-dialog", path: "/community.html", modal: "dlg-lab-notes" },
-	{ name: "open-mic", path: "/open-mic.html" },
-	{ name: "open-mic-music-dialog", path: "/open-mic.html", modal: "dlg-om-music" },
-	{ name: "research", path: "/research.html" },
-	{ name: "careers", path: "/careers.html" },
+	{ name: "contact-form-modal", path: "/", modal: "contact-form-modal" },
+	{ name: "institutions-list-modal", path: "/", modal: "institutions-list-modal" },
+	{ name: "join-modal", path: "/", modal: "join-modal" },
+	{ name: "lab-notes-modal", path: "/", modal: "lab-notes-modal" },
+	{ name: "om-stories-modal", path: "/", modal: "om-stories-modal" },
+	{ name: "member-modal", path: "/", modal: "member-tharshika-modal" },
+	{ name: "events", path: "/events.html" },
+	{ name: "for-postdocs", path: "/for-postdocs.html" },
 	{ name: "coming-to-boston", path: "/coming-to-boston.html" },
-	{ name: "our-team", path: "/our-team.html" },
-	{ name: "member-dialog", path: "/our-team.html", modal: "dlg-member-1" },
 	{ name: "partner-with-us", path: "/partner-with-us.html" },
+	{ name: "about", path: "/about.html" },
+	{ name: "open-mic", path: "/open-mic.html" },
 	{ name: "past-event", path: "/past-event-opening-night.html" },
 ];
 
@@ -28,10 +29,17 @@ for (const scan of SCANS) {
 	test(`${scan.name} has no axe violations`, async ({ page }, testInfo) => {
 		await page.goto(scan.path);
 
+		// AOS keeps [data-aos] content transparent until scrolled into view,
+		// which would hide it from axe (or skew color-contrast); show it all.
+		await page.addStyleTag({
+			content: "[data-aos] { opacity: 1 !important; transform: none !important; }",
+		});
+
 		if (scan.modal) {
-			// Same as clicking a [data-dialog] button (see src/js/site.js).
-			await page.evaluate((id) => document.getElementById(id).showModal(), scan.modal);
-			await expect(page.locator(`#${scan.modal}`)).toHaveAttribute("open", "");
+			// Same as openModal() in src/js/showcase.js; some triggers sit in
+			// menus that are collapsed at mobile widths, so don't click them.
+			await page.evaluate((id) => document.getElementById(id).classList.add("is-active"), scan.modal);
+			await expect(page.locator(`#${scan.modal}`)).toHaveClass(/is-active/);
 		}
 
 		const builder = new AxeBuilder({ page }).withTags(WCAG_TAGS);

@@ -3,17 +3,9 @@
 #   1. Put the file in src/images/photos/ (JPG, under 400 KB, sizes below).
 #   2. Set  file: "images/photos/<name>.jpg"  and update  alt:  to describe YOUR photo.
 # While file is empty the site shows the free Unsplash placeholder with a "Sample photo" tag.
-# Team headshots and event galleries are set in team.yaml and past_events.yaml.
+# Team headshots (avatar) are in team.yaml; past event covers and galleries in past_events.yaml.
 # Only use photos you have permission for (see Community Guidelines).
 
-home-hero:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/boston-skyline-with-modern-and-historic-buildings-tMHAmxLyzvA
-  alt: Boston skyline with modern and historic buildings
-  used_on: Home, top banner (behind the welcome text)
-  size: "2400 x 1200 px, landscape. Keep the left side calm: text sits on it."
-  suggest: Wide shot of a real Postdocs in Boston gathering, or the Boston skyline
 home-why:
   file: ""
   placeholder: https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?auto=format&fit=crop&w=1600&q=70
@@ -27,7 +19,7 @@ home-card-community:
   placeholder: https://images.unsplash.com/photo-1733341127451-310048ab18c4?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/a-group-of-people-sitting-at-a-table-with-drinks-HmBX1JpqtCU
   alt: A group of people talking around a table with drinks
-  used_on: Home, 'Community' card
+  used_on: Home, 'Community' card; For Postdocs, Community section
   size: 1200 x 800 px (3:2)
   suggest: People talking at a social
 home-card-research:
@@ -35,7 +27,7 @@ home-card-research:
   placeholder: https://images.unsplash.com/photo-1758685848543-5c8ba81bc822?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/scientists-in-lab-coats-working-with-test-tubes-UJHANmlaHwc
   alt: Two scientists working together at a lab bench
-  used_on: Home, 'Research Collaboration' card and lower research card
+  used_on: Home, 'Research Collaboration' card; For Postdocs, Research section
   size: 1200 x 800 px (3:2)
   suggest: Postdocs at a bench or a whiteboard
 home-card-careers:
@@ -43,7 +35,7 @@ home-card-careers:
   placeholder: https://images.unsplash.com/photo-1758873268998-2f77c2d38862?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/team-collaborating-around-a-whiteboard-during-a-meeting-rgKX4o2xSqI
   alt: A team discussing ideas around a whiteboard
-  used_on: Home, 'Careers & Innovation' card and lower careers card
+  used_on: Home, 'Careers & Innovation' card; For Postdocs, Careers section
   size: 1200 x 800 px (3:2)
   suggest: Fireside chat or speaker panel
 home-card-boston:
@@ -54,62 +46,14 @@ home-card-boston:
   used_on: Home, 'Coming to Boston' card
   size: 1200 x 800 px (3:2)
   suggest: Boston Common, Charles River, a Boston street
-banner-community:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1733341127451-310048ab18c4?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/a-group-of-people-sitting-at-a-table-with-drinks-HmBX1JpqtCU
-  alt: A group of people talking around a table with drinks
-  used_on: Community page, top banner
-  size: 2400 x 900 px, landscape, calm left side
-  suggest: Group photo from a social
-banner-research:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1758685848543-5c8ba81bc822?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/scientists-in-lab-coats-working-with-test-tubes-UJHANmlaHwc
-  alt: Two scientists working together at a lab bench
-  used_on: Research page, top banner
-  size: 2400 x 900 px
-  suggest: Lab or research-talk photo
-banner-careers:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1758873268998-2f77c2d38862?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/team-collaborating-around-a-whiteboard-during-a-meeting-rgKX4o2xSqI
-  alt: A team discussing ideas around a whiteboard
-  used_on: Careers & Innovation page, top banner
-  size: 2400 x 900 px
-  suggest: Career & Networking Series photo
-banner-boston:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1787334497841-8d27ecae7902?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/boston-skyline-above-boston-common-park-8sCtnULy3aE
-  alt: Boston skyline above Boston Common
-  used_on: Coming to Boston page, top banner
-  size: 2400 x 900 px
-  suggest: Boston landmark or skyline
-banner-team:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/diverse-group-of-people-attending-a-presentation-in-person-conference-HETN8rHahA8
-  alt: An audience listening to a presentation
-  used_on: Our Team page, top banner
-  size: 2400 x 900 px
-  suggest: The board together, or organizers at an event
-banner-partner:
-  file: ""
-  placeholder: https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?auto=format&fit=crop&w=1600&q=70
-  placeholder_credit: https://unsplash.com/photos/diverse-group-of-people-attending-a-presentation-in-person-conference-HETN8rHahA8
-  alt: An audience listening to a presentation
-  used_on: Partner with Us page, top banner
-  size: 2400 x 900 px
-  suggest: Sponsor moment or networking dinner
-banner-open-mic:
+home-card-openmic:
   file: ""
   placeholder: https://images.unsplash.com/photo-1767376133639-d76d3189a1f7?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/young-man-playing-acoustic-guitar-on-stage-unViIz3vgwo
   alt: A musician playing acoustic guitar on a small stage
-  used_on: Open Mic page, top banner
-  size: 2400 x 900 px, dark or evening light
-  suggest: Someone performing at an Open Mic
+  used_on: Home, 'Open Mic' card
+  size: 1200 x 800 px (3:2)
+  suggest: Someone performing at one of our Open Mic or Lab Notes nights
 openmic-music:
   file: ""
   placeholder: https://images.unsplash.com/photo-1767376133639-d76d3189a1f7?auto=format&fit=crop&w=1600&q=70
@@ -134,24 +78,3 @@ openmic-creative:
   used_on: Open Mic, 'Creative Corner' card
   size: 1200 x 800 px (3:2)
   suggest: Art, photography or a performance
-past-shakespeare:
-  file: ""
-  placeholder: ""
-  alt: ""
-  used_on: "Past event 'Shakespeare Night': cover photo on its card and page"
-  size: 1600 x 900 px (16:9)
-  suggest: Best group photo from that event
-past-opening-night:
-  file: ""
-  placeholder: ""
-  alt: ""
-  used_on: "Past event 'Opening Night: Career & Networking Series': cover photo on its card and page"
-  size: 1600 x 900 px (16:9)
-  suggest: Best group photo from that event
-past-early-gatherings:
-  file: ""
-  placeholder: ""
-  alt: ""
-  used_on: "Past event 'Our first community gatherings': cover photo on its card and page"
-  size: 1600 x 900 px (16:9)
-  suggest: Best group photo from that event

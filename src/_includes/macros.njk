@@ -1,216 +1,97 @@
-{% import "forms.njk" as forms %}
 {#
-	Building blocks shared by every page.
-	Content comes from src/_data/*.yaml; these macros only decide how it looks.
+	Reusable pieces. Import at the top of a page with:
+	{% from "macros.njk" import button, eyebrow %}
 #}
 
-{# A photo spot from photos.yaml (or a direct {src, alt}). #}
-{% macro photo(key, photos, cls="") %}
+{# A button that only appears when `url` is filled in (see site.yaml -> links). #}
+{% macro button(label, url, icon="", style="is-primary", newtab=false) %}
+{% if url %}
+<a class="button {{ style }}" href="{{ url }}"{% if newtab %} target="_blank" rel="noopener noreferrer"{% endif %}>
+	{% if icon %}<span class="icon" aria-hidden="true"><i class="{{ icon }}"></i></span>{% endif %}
+	<span>{{ label }}</span>
+</a>
+{% endif %}
+{% endmacro %}
+
+{# A button that opens one of the site's pop-up windows (modals). #}
+{% macro modalButton(label, target, icon="", style="is-primary") %}
+<button class="button {{ style }} js-modal-trigger" data-target="{{ target }}">
+	{% if icon %}<span class="icon" aria-hidden="true"><i class="{{ icon }}"></i></span>{% endif %}
+	<span>{{ label }}</span>
+</button>
+{% endmacro %}
+
+{# Small uppercase label shown above a headline. #}
+{% macro eyebrow(text) %}
+<p class="eyebrow">{{ text }}</p>
+{% endmacro %}
+
+{# A photo spot from src/_data/photos.yaml (see PHOTO-GUIDE.md).
+	Shows your photo when `file` is set, otherwise a placeholder tagged "Sample photo". #}
+{% macro photo(key, photos, ratio="is-3by2") %}
 {% set p = key | photo(photos) %}
 {% if p %}
-<div class="ph {{ cls }}">
+<figure class="image {{ ratio }} photo-spot">
 	<img src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy" />
-	{% if p.sample %}<span class="tag-photo" aria-hidden="true">Sample photo</span>{% endif %}
-</div>
-{% else %}
-<div class="ph fallback {{ cls }}"></div>
+	{% if p.sample %}<span class="photo-spot__tag" aria-hidden="true">Sample photo</span>{% endif %}
+</figure>
 {% endif %}
 {% endmacro %}
 
-{% macro badge(status) %}
-{% set labels = { SOON: "Coming soon", PROPOSED: "Proposed", CONFIRM: "Awaiting confirmation", READY: "Ready to publish" } %}
-{% if status %}<span class="badge b-{{ status }}">{{ labels[status] }}</span>{% endif %}
-{% endmacro %}
-
-{# A button whose target follows the rules in eleventy.config.js (buttonLink). #}
-{% macro button(label, spec, site, cls="btn-navy") %}
-{% set l = spec | buttonLink(site) %}
-<a class="btn {{ cls }}" href="{{ l.href }}"
-	{% if l.dialog %} data-dialog="{{ l.dialog }}"{% endif %}
-	{% if l.external %} target="_blank" rel="noopener"{% endif %}>{{ label }}</a>
-{% endmacro %}
-
-{% macro eventCards(events, site) %}
-<div class="grid g3">
-	{% for e in events %}
-	<article class="event">
-		<span class="type">{{ e.type }}</span>
-		<div class="date">{{ e.date }}</div>
-		<h3>{{ e.title }}</h3>
-		<div class="place">{{ e.place }}</div>
-		<p class="event-text">{{ e.text | md | safe }}</p>
-		{% if e.rsvp %}<a class="btn btn-ghost btn-sm" href="{{ e.rsvp }}" target="_blank" rel="noopener">RSVP</a>{% endif %}
-		{% if e.sample %}<div class="sample">Sample event</div>{% endif %}
-	</article>
-	{% endfor %}
-</div>
-{% if site.links.google_calendar %}
-<p class="mt"><a class="btn btn-ghost" href="{{ site.links.google_calendar }}" target="_blank" rel="noopener">Add our calendar</a></p>
-{% endif %}
-{% endmacro %}
-
-{% macro peCover(e, photos) %}
-{% set p = e.cover | photo(photos) %}
-<div class="pe-cover{% if p and not p.sample %} has-photo{% endif %}">
-	{% if p and not p.sample %}<img src="{{ p.src }}" alt="" loading="lazy" />{% endif %}
-	<span class="pe-type">{{ e.type }}</span>
-	<div class="pe-date">{{ e.date }}</div>
-	<div class="pe-place">{{ e.place }}</div>
-</div>
-{% endmacro %}
-
-{% macro pastCards(items, photos, limit=0) %}
-<div class="pe-grid">
-	{% for e in items %}{% if not limit or loop.index <= limit %}
-	<a class="pe-card" href="past-event-{{ e.id }}.html">
-		{{ peCover(e, photos) }}
-		<div class="pe-body">
-			<h3>{{ e.title }}</h3>
-			<div class="pe-meta">
-				<span><span aria-hidden="true">👥</span> {{ e.attendance }}</span>
-				{% if e.sponsor %}<span><span aria-hidden="true">🤝</span> Sponsored by {{ e.sponsor }}</span>{% endif %}
-			</div>
+{# One past-event card (Bulma card in a column; links to its story page). #}
+{% macro pastCard(e) %}
+<div class="column is-4-desktop is-6-tablet" data-aos="fade-up">
+	<a class="card past-card" href="past-event-{{ e.id }}.html">
+		{% if e.photo %}
+		<div class="card-image"><figure class="image is-16by9"><img src="{{ e.photo }}" alt="{{ e.photo_alt }}" loading="lazy" /></figure></div>
+		{% else %}
+		<div class="past-card__cover"><span class="tag is-warning">{{ e.type }}</span><p class="past-card__date">{{ e | eventLongDate }}</p><p>{{ e.place }}</p></div>
+		{% endif %}
+		<div class="card-content">
+			<p class="is-size-7 has-text-grey">{{ e | eventLongDate }}{% if e.attendance %} &middot; {{ e.attendance }}{% endif %}</p>
+			<h3 class="title is-5">{{ e.title }}</h3>
 			<p>{{ e.summary }}</p>
-			<span class="view">Read the full story →</span>
+			{% if e.sponsor %}<p class="is-size-7 mt-2">Sponsored by {{ e.sponsor }}</p>{% endif %}
 		</div>
+		<footer class="card-footer"><span class="card-footer-item">Read the full story</span></footer>
 	</a>
-	{% endif %}{% endfor %}
 </div>
 {% endmacro %}
 
-{# The Open Mic block, used on Community and on open-mic.html. #}
-{% macro openMic(s, photos, site, standalone=false) %}
-<section class="sec openmic" id="{{ s.id }}">
-	<div class="wrap">
-		<div class="inner">
-			{% if not standalone %}
-			<div class="eyebrow eyebrow-gold">Lab Notes</div>
-			<h2 class="sec-title">{{ s.title }}{{ badge(s.status) }}</h2>
-			<p class="tagline">{{ s.tagline }}</p>
-			{% endif %}
-			{% for b in s.body %}<p>{{ b | md | safe }}</p>{% endfor %}
-		</div>
-		<div class="om-grid">
-			{% for pt in s.parts %}
-			<div class="om">
-				{{ photo(pt.photo, photos) }}
-				<div class="body">
-					<div class="num">0{{ loop.index }}</div>
-					<h3>{{ pt.title }}</h3>
-					<div class="tl">{{ pt.tagline }}</div>
-					{% for b in pt.body %}<p>{{ b | md | safe }}</p>{% endfor %}
-					{% if pt.themes %}
-					<p><strong class="om-strong">{{ pt.themesTitle }}</strong></p>
-					<ul>{% for t in pt.themes %}<li>{{ t | md | safe }}</li>{% endfor %}</ul>
-					{% endif %}
-					<p class="note">{{ pt.note }}</p>
-					<a class="btn btn-gold" href="#om-{{ pt.key }}" data-dialog="om-{{ pt.key }}">{{ pt.button }}</a>
-				</div>
-			</div>
-			{% endfor %}
-		</div>
-		<div class="om-close">
-			<h3>{{ s.closing.title }}</h3>
-			<p>{{ s.closing.body }}</p>
-			<p class="quote">{{ s.closing.quote }}</p>
-		</div>
-	</div>
-</section>
+{# Forms. They send through Web3Forms (site.yaml -> contact_form).
+	Until the access key is pasted there, Send is disabled and a note says why. #}
+{% macro formStart(name, site, social_media) %}
+<form class="pib-form" action="{{ site.contact_form.action }}" method="POST">
+	<input type="hidden" name="access_key" value="{{ site.contact_form.access_key }}" />
+	<input type="hidden" name="subject" value="Website form: {{ name }}" />
+	<input type="checkbox" name="botcheck" class="is-hidden" tabindex="-1" autocomplete="off" />
 {% endmacro %}
-
-{% macro pastSection(s, past_events, photos) %}
-{% set c = past_events.closing %}
-<section class="sec" id="{{ s.id }}">
-	<div class="wrap">
-		<div class="inner">
-			<h2>{{ s.title }}{{ badge(s.status) }}</h2>
-			<p class="pe-tagline">{{ past_events.tagline }}</p>
-			{% for b in past_events.body %}<p>{{ b | md | safe }}</p>{% endfor %}
-		</div>
-		{{ pastCards(past_events.items, photos) }}
-		<div class="band mt-lg">
-			<div>
-				<h2>{{ c.title }}</h2>
-				{% for b in c.body %}<p>{{ b | md | safe }}</p>{% endfor %}
-				<p class="band-cta">{{ c.cta }}</p>
-				<p>{{ c.ctaText }}</p>
-			</div>
-			<div class="btns btns-stack">
-				<a class="btn btn-gold" href="#join" data-dialog="join">{{ c.buttons[0] }}</a>
-				<a class="btn btn-light" href="community.html#social-events">{{ c.buttons[1] }}</a>
-				<a class="btn btn-light" href="partner-with-us.html">{{ c.buttons[2] }}</a>
-			</div>
-		</div>
-	</div>
-</section>
+{% macro formEnd(label, site, social_media, style="is-primary") %}
+	{% if not site.contact_form.access_key %}
+	<p class="notification is-warning is-light is-size-7">This form is being set up. Until then, please reach us on
+		{% for s in social_media %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>{{ " or " if not loop.last }}{% endfor %}.
+	</p>
+	{% endif %}
+	<button type="submit" class="button {{ style }}"{% if not site.contact_form.access_key %} disabled{% endif %}>{{ label }}</button>
+</form>
 {% endmacro %}
-
-{% macro section(s, d) %}
-{% if s.openmic %}{{ openMic(s, d.photos, d.site) }}
-{% elif s.past %}{{ pastSection(s, d.past_events, d.photos) }}
-{% else %}
-<section class="sec" id="{{ s.id }}">
-	<div class="wrap">
-		<div class="inner">
-			<h2>{{ s.title }}{{ badge(s.status) }}</h2>
-			{% for b in s.body %}<p>{{ b | md | safe }}</p>{% endfor %}
-		</div>
-		{% if s.list and s.timeline %}
-		<ol class="timeline inner">{% for l in s.list %}<li>{{ l | md | safe }}</li>{% endfor %}</ol>
-		{% elif s.list %}
-		<ul class="inner">{% for l in s.list %}<li>{{ l | md | safe }}</li>{% endfor %}</ul>
+{% macro field(id, label, type="text", required=false, placeholder="", name="") %}
+<div class="field">
+	<label class="label" for="{{ id }}">{{ label }}</label>
+	<div class="control">
+		{% if type == "textarea" %}
+		<textarea id="{{ id }}" class="textarea" name="{{ name or id }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if required %} required{% endif %}></textarea>
+		{% else %}
+		<input id="{{ id }}" class="input" type="{{ type }}" name="{{ name or id }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if required %} required{% endif %}{% if type == "email" %} autocomplete="email"{% endif %} />
 		{% endif %}
-		{% for b in s.after %}<p class="inner">{{ b | md | safe }}</p>{% endfor %}
-		{% for bk in s.blocks %}
-		<div class="inner gblock">
-			<h3>{{ bk.h }}</h3>
-			{% for b in bk.body %}<p>{{ b | md | safe }}</p>{% endfor %}
-			{% if bk.list %}<ul>{% for l in bk.list %}<li>{{ l | md | safe }}</li>{% endfor %}</ul>{% endif %}
-			{% for b in bk.after %}<p>{{ b | md | safe }}</p>{% endfor %}
-		</div>
-		{% endfor %}
-		{% if s.events %}<div class="my">{{ eventCards(d.events.events, d.site) }}</div>{% endif %}
-		{% if s.cards %}
-		{% set icons = { "Open Mic": "🎤", "Share Your Story": "✍️", "Research Experiences": "🔬", "Lessons from Failure": "🌱", "Tips and Advice": "💡", "Anonymous Contributions": "🕊️" } %}
-		<div class="lab-cards">
-			{% for k in s.cards %}
-			{% set l = k.link | buttonLink(d.site) %}
-			<a class="lab" href="{{ l.href }}"{% if l.dialog %} data-dialog="{{ l.dialog }}" data-category="{{ k.title }}"{% endif %}>
-				<span class="ico" aria-hidden="true">{{ icons[k.title] or "📝" }}</span>
-				<strong>{{ k.title }}{{ badge(k.status) }}</strong>
-				<span>{{ k.text }}</span>
-			</a>
-			{% endfor %}
-		</div>
-		{% endif %}
-		{% if s.table == "rents" %}
-		{% set r = d.rents %}
-		<div class="tbl-wrap" tabindex="0" role="region" aria-label="Rent table (scrolls sideways)">
-			<table class="tbl">
-				<caption class="visually-hidden">Average monthly rents by neighborhood</caption>
-				<thead><tr>{% for h in r.headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
-				<tbody>{% for row in r.rows %}<tr>{% for c in row %}{% if loop.first %}<th scope="row">{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
-			</table>
-		</div>
-		<p class="src">Source: <a href="{{ r.sourceUrl }}" target="_blank" rel="noopener">{{ r.source }}</a></p>
-		{% endif %}
-		{% if s.team %}
-		<div class="grid g3 mt">
-			{% for m in d.team.members %}
-			<button class="member" type="button" data-dialog="member-{{ loop.index }}">
-				{% if m.photo %}<img class="avatar" src="{{ m.photo }}" alt="" />{% else %}<span class="avatar" aria-hidden="true">{{ m.first | initial }}</span>{% endif %}
-				<h3>{{ m.name }}</h3>
-				<span class="role">{{ m.role }}</span>
-				<span class="pos">{{ m.position }}</span>
-				<span class="view">View profile →</span>
-			</button>
-			{% endfor %}
-		</div>
-		{% endif %}
-		{% if s.form == "ask" %}{{ forms.ask(d.site) }}{% endif %}
-		{% if s.form == "partner" %}{{ forms.partner(d.site) }}{% endif %}
-		{% if s.button %}<div class="btns mt">{{ button(s.button.label, s.button.link, d.site) }}</div>{% endif %}
 	</div>
-</section>
-{% endif %}
+</div>
+{% endmacro %}
+{% macro selectField(id, label, options, name="") %}
+<div class="field">
+	<label class="label" for="{{ id }}">{{ label }}</label>
+	<div class="control"><div class="select is-fullwidth"><select id="{{ id }}" name="{{ name or id }}">
+		{% for o in options %}<option>{{ o }}</option>{% endfor %}
+	</select></div></div>
+</div>
 {% endmacro %}

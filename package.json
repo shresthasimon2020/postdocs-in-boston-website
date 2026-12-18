@@ -1,22 +1,23 @@
 {
   "scripts": {
-    "sass": "sass src/_scss/site.scss:src/css/site.css --style=compressed --no-source-map",
-    "sass:watch": "sass src/_scss/site.scss:src/css/site.css --no-source-map --watch",
-    "build": "npm run sass && eleventy",
-    "start": "npm run sass && eleventy --serve",
+    "sass:bulma": "sass --load-path=node_modules src/_scss/bulma-custom.scss:src/css/bulma.css --style=expanded --no-source-map",
+    "sass:showcase": "sass src/_scss/showcase.scss:src/css/showcase.css --style=expanded --no-source-map",
+    "sass:build": "npm run sass:bulma && npm run sass:showcase",
+    "sass:watch": "sass src/_scss/showcase.scss:src/css/showcase.css --style=expanded --no-source-map --watch",
+    "eleventy:build": "eleventy",
+    "eleventy:watch": "eleventy --serve",
+    "build": "npm run sass:build && npm run eleventy:build",
     "test:a11y": "playwright test",
     "test:a11y:report": "node scripts/axe-summary.js"
   },
   "dependencies": {
+    "bulma": "^1.0.4",
     "sass": "^1.104.1"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6",
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.64.1",
-    "js-yaml": "^5.4.2",
-    "markdown-it": "^14.1.0"
-  },
-  "name": "postdocs-in-boston-website",
-  "private": true
+    "js-yaml": "^5.4.2"
+  }
 }

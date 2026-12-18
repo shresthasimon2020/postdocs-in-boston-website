@@ -1,0 +1,18 @@
+# Event types: used for the filter tags and the colored label on each event.
+# `tag` is a Bulma color class: is-info, is-primary, is-danger, is-warning, is-success, is-link
+
+- id: social
+  label: "Social"
+  tag: "is-info"
+- id: collaborate
+  label: "Collaborate"
+  tag: "is-primary"
+- id: career
+  label: "Career"
+  tag: "is-link"
+- id: lab-notes
+  label: "Lab Notes"
+  tag: "is-warning"
+- id: newcomers
+  label: "Newcomers"
+  tag: "is-success"

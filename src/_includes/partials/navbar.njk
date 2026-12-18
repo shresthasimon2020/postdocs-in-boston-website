@@ -1,0 +1,36 @@
+{#
+	Main menu. Menu items come from src/_data/site.yaml -> nav.
+	The current page is highlighted automatically.
+#}
+<nav class="navbar is-primary site-navbar" role="navigation" aria-label="Main menu">
+	<div class="container">
+		<div class="navbar-brand">
+			<a class="navbar-item site-brand" href="./">
+				<img src="images/postdocsinboston_logo.png" alt="" aria-hidden="true" />
+				<span>{{ site.name }}</span>
+			</a>
+			<a class="navbar-burger" role="button" aria-label="Open menu" aria-expanded="false" data-target="site-nav">
+				<span aria-hidden="true"></span>
+				<span aria-hidden="true"></span>
+				<span aria-hidden="true"></span>
+				<span aria-hidden="true"></span>
+			</a>
+		</div>
+		<div id="site-nav" class="navbar-menu">
+			<div class="navbar-end">
+				{% for item in site.nav %}
+				<a class="navbar-item{% if page.url == item.path %} is-active{% endif %}" href="{{ item.url }}"
+				{% if page.url == item.path %}aria-current="page"{% endif %}>
+					{{ item.label }}
+				</a>
+				{% endfor %}
+				<div class="navbar-item">
+					<button class="button is-warning js-modal-trigger" data-target="join-modal">
+						<span class="icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span>
+						<span>Join</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</nav>

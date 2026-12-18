@@ -1,49 +1,53 @@
-<footer class="site-footer">
-	<div class="wrap">
-		<div class="cols">
-			<div>
-				<p class="footer-title">{{ site.name }}</p>
-				<p class="small">{{ site.description }}</p>
-				<div class="social">
-					{% for s in social_media %}
-					<a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }}">{{ s.short }}</a>
+<!-- Begin Footer -->
+<footer class="footer">
+	<div class="container">
+		<div class="columns">
+			<div class="column is-4">
+				<p class="has-text-weight-bold is-size-5">{{ site.name }}</p>
+				<p>{{ site.tagline }}</p>
+				<p class="mt-3 is-size-7">{{ site.scope_short }}</p>
+				<div class="footer-social mt-3">
+					{% for social_media_entry in social_media %}
+					<a href="{{ social_media_entry.url }}" aria-label="{{ social_media_entry.name }}" target="_blank" rel="noopener noreferrer">
+						<i class="{{ social_media_entry.icon }}" aria-hidden="true"></i>
+					</a>
 					{% endfor %}
 				</div>
 			</div>
-			<div>
-				<p class="footer-title">Explore</p>
-				<a href="community.html">Community</a>
-				<a href="research.html">Research</a>
-				<a href="careers.html">Careers &amp; Innovation</a>
-				<a href="coming-to-boston.html">Coming to Boston</a>
-				<a href="open-mic.html">Open Mic</a>
+			<div class="column">
+				<p class="footer-heading">Explore</p>
+				<ul>
+					{% for item in site.nav %}
+					<li><a href="{{ item.url }}">{{ item.label }}</a></li>
+					{% endfor %}
+				</ul>
 			</div>
-			<div>
-				<p class="footer-title">About</p>
-				<a href="our-team.html">Our Team</a>
-				<a href="partner-with-us.html">Partner with Us</a>
-				<a href="community.html#guidelines">Community guidelines</a>
-				{% if site.links.privacy_policy %}<a href="{{ site.links.privacy_policy }}">Privacy</a>{% endif %}
-				<a href="#accessibility" data-dialog="accessibility">Accessibility</a>
-				<a href="#terms" data-dialog="terms">Terms of service</a>
+			<div class="column">
+				<p class="footer-heading">Support</p>
+				<ul>
+					<li><a href="for-postdocs.html#peer-support">Peer support</a></li>
+					<li><a href="coming-to-boston.html#ask">Ask a Postdoc</a></li>
+					<li><a href="about.html#guidelines">Community guidelines</a></li>
+					<li><a href="#contact-form-modal" class="js-modal-trigger" data-target="contact-form-modal">Contact us</a></li>
+				</ul>
+				<p class="is-size-7 mt-2">In a crisis, call or text <strong class="has-text-white">988</strong>. In an emergency, call <strong class="has-text-white">911</strong>.</p>
 			</div>
-			<div>
-				<p class="footer-title">Get involved</p>
-				<a href="#join" data-dialog="join">Join us</a>
-				<a href="our-team.html#join-team">Volunteer</a>
-				<a href="partner-with-us.html#contact">Contact</a>
-				<a href="coming-to-boston.html#ask">Ask a Postdoc</a>
-				<p class="small crisis">In a crisis, call or text <strong>988</strong>. In an emergency, call <strong>911</strong>.</p>
+			<div class="column">
+				<p class="footer-heading">Legal</p>
+				<ul>
+					{% if site.links.privacy_policy %}<li><a href="{{ site.links.privacy_policy }}">Privacy policy</a></li>{% endif %}
+					<li><a href="https://github.com/postdocsinboston/website/blob/main/src/_data/terms_of_service.md" target="_blank" class="js-modal-trigger" data-target="terms-of-service-modal">Terms of service</a></li>
+					<li><a href="https://github.com/postdocsinboston/website/blob/main/src/_data/accessibility_statement.md" target="_blank" class="js-modal-trigger" data-target="accessibility-statement-modal">Accessibility</a></li>
+				</ul>
 			</div>
 		</div>
-		<div class="legal">
-			<span>{{ site.scope }}</span>
-			{% if site.email.general %}<span>Email: <a class="inline" href="mailto:{{ site.email.general }}">{{ site.email.general }}</a></span>{% endif %}
-		</div>
-		<p class="credits">
-			Designed by {% for c in site.credits %}<a class="inline" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.name }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.
-			Code licensed <a class="inline" href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT</a>,
-			content licensed <a class="inline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
+		<hr class="footer-rule" />
+		<p class="is-size-7">
+			Designed by <a href="https://github.com/chourroutm" target="_blank" class="is-underlined">Matt Chourrout</a> and <a href="https://github.com/shresthasimon2020" target="_blank" class="is-underlined">Jitendra Shrestha</a>.
+			The source code is licensed
+			<a href="http://opensource.org/licenses/mit-license.php" target="_blank" class="is-underlined">MIT</a>. The content is licensed
+			<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" class="is-underlined">CC BY NC SA 4.0</a>.
 		</p>
 	</div>
 </footer>
+<!-- End Footer -->

@@ -1,0 +1,66 @@
+{# Pop-up forms: Lab Notes and the three Open Mic sign-ups.
+	They send through Web3Forms (site.yaml -> contact_form); Send stays disabled until the key is set. #}
+{% from "macros.njk" import formStart, formEnd, field, selectField %}
+
+{% macro modalStart(id, title) %}
+<div id="{{ id }}" class="modal">
+	<div class="modal-background"></div>
+	<div class="modal-card">
+		<header class="modal-card-head">
+			<h2 class="modal-card-title">{{ title }}</h2>
+			<button class="delete" aria-label="close"></button>
+		</header>
+		<section class="modal-card-body">
+{% endmacro %}
+{% macro modalEnd() %}
+		</section>
+	</div>
+</div>
+{% endmacro %}
+
+{{ modalStart("lab-notes-modal", "Share with the community") }}
+	<p class="mb-4">Every submission is read by a volunteer editor before it's published. You can stay anonymous.</p>
+	{{ formStart("Lab Notes", site, social_media) }}
+	{{ selectField("ln-category", "Category", ["Share Your Story", "Research Experiences", "Lessons from Failure", "Tips and Advice", "Anonymous Contributions"], name="category") }}
+	{{ field("ln-title", "Title", "text", true, name="title") }}
+	{{ field("ln-story", "Your story", "textarea", true, name="story") }}
+	{{ field("ln-name", "Name (leave blank to stay anonymous)", name="name") }}
+	{{ field("ln-email", "Email (never published)", "email", true, name="email") }}
+	<div class="field"><label class="checkbox"><input type="checkbox" name="anonymous" value="yes" /> Publish anonymously. We remove names, labs and other identifying details.</label></div>
+	<div class="field"><label class="checkbox"><input type="checkbox" name="consent" value="yes" required /> I agree that Postdocs in Boston may edit lightly and publish my submission.</label></div>
+	{{ formEnd("Submit", site, social_media) }}
+{{ modalEnd() }}
+
+{{ modalStart("om-music-modal", "Join a Music Session") }}
+	<p class="mb-4">Tell us what instrument you play, whether you sing, and what kind of music you enjoy.</p>
+	{{ formStart("Open Mic: Music", site, social_media) }}
+	{{ field("omm-name", "Name", "text", true, name="name") }}
+	{{ field("omm-email", "Email", "email", true, name="email") }}
+	{{ field("omm-inst", "Instrument(s) you play", placeholder="e.g. guitar, piano, tabla", name="instruments") }}
+	{{ selectField("omm-sing", "Do you sing?", ["Yes", "No", "A little"], name="sing") }}
+	{{ field("omm-music", "Music you enjoy", placeholder="e.g. jazz, folk, Bollywood, classical", name="music") }}
+	{{ selectField("omm-exp", "Experience level", ["Just for fun", "Some experience", "Experienced"], name="experience") }}
+	{{ formEnd("Send", site, social_media, "is-warning") }}
+{{ modalEnd() }}
+
+{{ modalStart("om-stories-modal", "Share Your Story") }}
+	<p class="mb-4">You can submit a short description of your story. Our team will contact you to discuss a possible recording. All recordings and publications will require your approval.</p>
+	{{ formStart("Open Mic: Postdoc Stories", site, social_media) }}
+	{{ field("oms-name", "Name", "text", true, name="name") }}
+	{{ field("oms-email", "Email", "email", true, name="email") }}
+	{{ selectField("oms-theme", "Story theme", ["My Journey to Boston", "Beyond the CV", "My Biggest Challenge", "Failure Is Part of Science", "Things I Wish I Knew Earlier", "Life Beyond the Lab", "A Career Turning Point", "A Message to My Younger Self", "Something else"], name="theme") }}
+	{{ field("oms-desc", "Short description of your story", "textarea", true, name="story") }}
+	{{ selectField("oms-rec", "I'm open to a recorded conversation", ["Yes", "Maybe"], name="recording") }}
+	{{ formEnd("Send", site, social_media, "is-warning") }}
+{{ modalEnd() }}
+
+{{ modalStart("om-creative-modal", "Share Your Talent") }}
+	<p class="mb-4">Tell us what you enjoy doing and how you'd like to participate.</p>
+	{{ formStart("Open Mic: Creative Corner", site, social_media) }}
+	{{ field("omc-name", "Name", "text", true, name="name") }}
+	{{ field("omc-email", "Email", "email", true, name="email") }}
+	{{ selectField("omc-talent", "Your talent", ["Poetry", "Photography", "Comedy", "Dance", "Painting", "Other"], name="talent") }}
+	{{ selectField("omc-how", "How you'd like to take part", ["Perform at an event", "Share my work online", "Suggest an idea"], name="take_part") }}
+	{{ field("omc-more", "Tell us more", "textarea", name="details") }}
+	{{ formEnd("Send", site, social_media, "is-warning") }}
+{{ modalEnd() }}

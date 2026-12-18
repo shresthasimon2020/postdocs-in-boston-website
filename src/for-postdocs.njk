@@ -1,0 +1,252 @@
+---
+title: "For Postdocs · Community, research and careers in Boston"
+description: "Community, research collaboration and careers for postdocs across Boston's institutions: peer support, Lab Notes, Open Mic, mentoring, career conversations and more."
+permalink: "for-postdocs.html"
+layout: "layouts/base.njk"
+---
+{% from "macros.njk" import button, modalButton, eyebrow, photo, formStart, formEnd, field, selectField %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="hero is-small page-header">
+	<div class="hero-body">
+		<div class="container">
+			{{ eyebrow("For postdocs") }}
+			<h1 class="title is-2 has-text-white">Your Boston community, beyond the lab.</h1>
+			<p class="subtitle is-5 has-text-white">A postdoc can be a lonely stage: new city, new lab, no classmates. Our community is here so that nobody has to do it alone.</p>
+			<div class="buttons mt-4">
+				{{ modalButton("Join the community", "join-modal", "fas fa-user-plus", "is-warning") }}
+			</div>
+			<nav class="tags mt-4 page-jump" aria-label="On this page">
+				<a class="tag is-medium is-white is-rounded" href="#community">Community</a>
+				<a class="tag is-medium is-white is-rounded" href="#lab-notes">Lab Notes</a>
+				<a class="tag is-medium is-white is-rounded" href="open-mic.html">Open Mic</a>
+				<a class="tag is-medium is-white is-rounded" href="#research">Research</a>
+				<a class="tag is-medium is-white is-rounded" href="#careers">Careers</a>
+				<a class="tag is-medium is-white is-rounded" href="#innovation">Innovation</a>
+				<a class="tag is-medium is-white is-rounded" href="#shared-resources">Shared resources</a>
+			</nav>
+		</div>
+	</div>
+</section>
+
+<!-- ============ COMMUNITY (photo: photos.yaml -> home-card-community) ============ -->
+<section class="section cta-band group-head" id="community">
+	<div class="container">
+		<div class="columns is-vcentered">
+			<div class="column is-7">{{ eyebrow("Community") }}<h2 class="title is-2 has-text-white">Community</h2><p class="has-text-white">A postdoc can be a lonely stage: new city, new lab, no classmates. Our community is here so that nobody has to do it alone.</p></div>
+			<div class="column is-5">{{ photo("home-card-community", photos) }}</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============ PEER SUPPORT ============ -->
+<section class="section section-light" id="peer-support">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Peer support</h2>
+			<p>Some things are easier to talk about with someone who's been there: a stuck project, a tough job market, a visa worry, missing home. We're planning small peer groups where postdocs from different institutions meet regularly to share advice and support.</p>
+			<p>For confidential or urgent help, please contact your institution's postdoc office, ombudsperson or employee assistance program. In a crisis, call or text 988.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("Tell me when it starts", site.links.peer_support_form, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ LASTING FRIENDSHIPS ============ -->
+<section class="section section-dark" id="friendships">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Lasting friendships</h2>
+			<p>Many of us came to Boston knowing no one. The friendships made at our events often outlast the postdoc itself. The people you meet here may become collaborators, co-founders, or simply the friends who help you move apartments.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ A SENSE OF BELONGING ============ -->
+<section class="section section-light" id="belonging">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">A sense of belonging</h2>
+			<p>Whatever your field, home country, institution or career plans, you belong here. We're especially glad to welcome people who are new to Boston. Our community guidelines keep every event friendly, respectful and open to all.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			<a class="button is-primary is-outlined" href="about.html#guidelines">Read our community guidelines</a>
+		</div>
+	</div>
+</section>
+
+<!-- ============ LAB NOTES ============ -->
+<section class="section section-dark" id="lab-notes">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Lab Notes</h2>
+			<p>Lab Notes is where postdocs share what research life is really like: the wins, the setbacks and everything in between. Read stories from other postdocs, share your own, or take the stage at an open mic night. Every written submission is read by a volunteer editor before it's published.</p>
+		</div></div>
+		<div class="lab-cards">
+			<a class="lab" href="open-mic.html"><i class="fas fa-microphone lab__icon" aria-hidden="true"></i><strong>Open Mic</strong><span>Music, recorded postdoc stories and creative talents. See the Open Mic page.</span></a>
+			<button class="lab js-modal-trigger" data-target="lab-notes-modal"><i class="fas fa-pen-nib lab__icon" aria-hidden="true"></i><strong>Share Your Story</strong><span>Your path into research, your move to Boston, a moment that changed your direction.</span></button>
+			<button class="lab js-modal-trigger" data-target="lab-notes-modal"><i class="fas fa-flask lab__icon" aria-hidden="true"></i><strong>Research Experiences</strong><span>What a day, an experiment or a field season really looked like.</span></button>
+			<button class="lab js-modal-trigger" data-target="lab-notes-modal"><i class="fas fa-seedling lab__icon" aria-hidden="true"></i><strong>Lessons from Failure</strong><span>The rejected paper, the failed experiment, and what came next.</span></button>
+			<button class="lab js-modal-trigger" data-target="lab-notes-modal"><i class="fas fa-lightbulb lab__icon" aria-hidden="true"></i><strong>Tips and Advice</strong><span>Practical tips that saved you time, stress or money.</span></button>
+			<button class="lab js-modal-trigger" data-target="lab-notes-modal"><i class="fas fa-dove lab__icon" aria-hidden="true"></i><strong>Anonymous Contributions</strong><span>Share something difficult without your name. We remove identifying details before publishing.</span></button>
+		</div>
+		<div class="buttons mt-4">
+			{{ modalButton("Share your story", "lab-notes-modal", "", "is-primary") }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ RESEARCH COLLABORATION (photo: photos.yaml -> home-card-research) ============ -->
+<section class="section cta-band group-head" id="research">
+	<div class="container">
+		<div class="columns is-vcentered">
+			<div class="column is-7">{{ eyebrow("Research") }}<h2 class="title is-2 has-text-white">Research Collaboration</h2><p class="has-text-white">The person with the technique or idea you need is often in a building you've never visited. We help you find each other.</p></div>
+			<div class="column is-5">{{ photo("home-card-research", photos) }}</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============ SCIENTIFIC EXCHANGE ============ -->
+<section class="section section-light" id="exchange">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Scientific exchange</h2>
+			<p>At our research evenings, postdocs from different institutions give five-minute talks for a mixed audience, then talk it over informally. It's a friendly place to practise explaining your science and spot unexpected connections.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("Offer a short talk", site.links.offer_talk_form, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ INTERDISCIPLINARY PROJECTS ============ -->
+<section class="section section-dark" id="interdisciplinary">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Interdisciplinary projects</h2>
+			<p>Some of the best ideas come from combining fields: a biologist and a data scientist, an engineer and a clinician. We'll help postdocs share what they're working on and what they're looking for, so new collaborations can start across disciplines and institutions.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("Share a research idea", site.links.collab_exchange_post, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ SHARED RESOURCES ============ -->
+<section class="section section-light" id="shared-resources">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Shared resources</h2>
+			<p>We'll collect practical knowledge postdocs share with each other: technique tips, useful datasets and tools, and guides to the core facilities at Boston's institutions. We don't lend or manage equipment, but we can help you find who to ask.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ MENTORSHIP ============ -->
+<section class="section section-dark" id="mentorship">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Mentorship</h2>
+			<p>A good mentor can be a postdoc two years ahead of you in another lab. We're planning mentoring in small groups, where experienced postdocs share what they've learned about research, publishing and planning a career. Postdocs will also be able to support undergraduates and research technicians (see Partner with Us).</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("I'd like to mentor or be mentored", site.links.mentorship_form, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ CAREER & LEADERSHIP (photo: photos.yaml -> home-card-careers) ============ -->
+<section class="section cta-band group-head" id="careers">
+	<div class="container">
+		<div class="columns is-vcentered">
+			<div class="column is-7">{{ eyebrow("Careers & Innovation") }}<h2 class="title is-2 has-text-white">Career &amp; Leadership</h2><p class="has-text-white">Postdocs build careers in many places: universities, companies, startups and beyond. Learn from people who've already taken the next step.</p></div>
+			<div class="column is-5">{{ photo("home-card-careers", photos) }}</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============ ACADEMIC CAREERS ============ -->
+<section class="section section-light" id="academic">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Academic careers</h2>
+			<p>Aiming for a faculty position? Hear from people who've recently been through the job market. New faculty share honestly what helped, what surprised them and what they'd do differently, from research statements to negotiating a start-up package.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("Join a career conversation", site.links.career_conversation_form, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ INDUSTRY PATHWAYS ============ -->
+<section class="section section-dark" id="industry">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Industry pathways</h2>
+			<p>Boston is one of the world's largest biotech and pharma hubs, but moving from academia can feel like a mystery. Scientists working in industry talk about their roles, their typical day and how they made the switch, in small settings where you can ask real questions.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ LEADERSHIP DEVELOPMENT ============ -->
+<section class="section section-light" id="leadership">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Leadership development</h2>
+			<p>You don't need a title to lead. Hosting a table at an event, giving a talk, organizing a social or joining our team all build the leadership and communication skills employers look for.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ modalButton("Volunteer with us", "join-modal", "", "is-primary") }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ INNOVATION & ENTREPRENEURSHIP ============ -->
+<section class="section cta-band group-head" id="innovation">
+	<div class="container">{{ eyebrow("Careers & Innovation") }}<h2 class="title is-2 has-text-white">Innovation &amp; Entrepreneurship</h2></div>
+</section>
+
+<!-- ============ STARTUPS AND ENTREPRENEURSHIP ============ -->
+<section class="section section-dark" id="startups">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Startups and entrepreneurship</h2>
+			<p>Starting a company is a real option for postdocs. Founders, many of them former postdocs, share how they turned an idea into a company: finding co-founders, first hires and the hard lessons along the way.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ VENTURE CAPITAL ============ -->
+<section class="section section-light" id="vc">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Venture capital</h2>
+			<p>Venture capital funds many of Boston's biotech companies, yet few scientists know how investors think. We'll host conversations with people who work in venture capital about what they look for in science and in teams. We don't fund companies ourselves.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ TRANSLATIONAL RESEARCH ============ -->
+<section class="section section-dark" id="translational">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Translational research</h2>
+			<p>Translational research moves discoveries from the bench toward real use: new medicines, diagnostics and technologies. We'll bring together postdocs, clinicians and industry scientists to talk about designing research with impact in mind.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ MEET FOUNDERS AND INNOVATORS ============ -->
+<section class="section section-light" id="founders">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Meet founders and innovators</h2>
+			<p>We want postdocs and founders to meet as equals. Startups find people with deep, specific skills; postdocs explore new career paths and possible collaborations. Founders and innovators are welcome as guests at our events.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("Join the innovation list", site.links.innovation_list_form, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+

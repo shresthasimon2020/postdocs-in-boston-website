@@ -1,0 +1,143 @@
+---
+title: "Coming to Boston · Postdocs in Boston"
+description: "Moving to Boston for a postdoc? Practical, peer-written advice on choosing a position, neighborhoods and rents, visas and your first 90 days."
+permalink: "coming-to-boston.html"
+layout: "layouts/base.njk"
+---
+{% from "macros.njk" import button, modalButton, eyebrow, photo, formStart, formEnd, field, selectField %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="hero is-small page-header">
+	<div class="hero-body">
+		<div class="container">
+			{{ eyebrow("Coming to Boston") }}
+			<h1 class="title is-2 has-text-white">Moving to Boston for a postdoc?</h1>
+			<p class="subtitle is-5 has-text-white">Moving to a new city for a postdoc is a big step, especially from another country. Here is practical advice from postdocs who have done it.</p>
+			<div class="buttons mt-4">
+				{{ modalButton("Join the community", "join-modal", "fas fa-user-plus", "is-warning") }}
+			</div>
+			<nav class="tags mt-4 page-jump" aria-label="On this page">
+				<a class="tag is-medium is-white is-rounded" href="#intro">Welcome to Boston</a>
+				<a class="tag is-medium is-white is-rounded" href="#thinking">Thinking about a Boston postdoc?</a>
+				<a class="tag is-medium is-white is-rounded" href="#ask">Ask a Postdoc</a>
+				<a class="tag is-medium is-white is-rounded" href="#housing">Housing, neighborhoods and living costs</a>
+				<a class="tag is-medium is-white is-rounded" href="#visas">Visas, taxes and paperwork</a>
+				<a class="tag is-medium is-white is-rounded" href="#first90">Your first 90 days</a>
+				<a class="tag is-medium is-white is-rounded" href="#buddy">Arrival Buddy</a>
+			</nav>
+		</div>
+	</div>
+</section>
+
+<!-- ============ WELCOME TO BOSTON ============ -->
+<section class="section section-light" id="intro">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Welcome to Boston</h2>
+			<p>This page is a community resource written by volunteers. It is not official immigration, legal or institutional advice. Your institution's postdoc office and international office always have the final word.</p>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ THINKING ABOUT A BOSTON POSTDOC? ============ -->
+<section class="section section-dark" id="thinking">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Thinking about a Boston postdoc?</h2>
+			<p>Boston's research community spans universities, teaching hospitals, independent research institutes and hundreds of biotech companies. Your employer shapes your salary, benefits, visa process and community, so it's worth understanding before you accept. Ask to speak with current and former lab members, and ask your future supervisor about:</p>
+			<ul class="checklist">
+				<li><strong>Funding and job security:</strong> How is my position funded, and for how long?</li>
+				<li><strong>Salary and benefits:</strong> What is the salary, and what health, retirement and transit benefits come with it?</li>
+				<li><strong>Authorship:</strong> How are authorship and project ownership decided?</li>
+				<li><strong>Lab culture:</strong> How does the lab communicate, and what are working hours really like?</li>
+				<li><strong>Career development:</strong> Can I attend conferences, courses and career events?</li>
+				<li><strong>Mentorship:</strong> How often will we meet, and how do you support people's next step?</li>
+			</ul>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ ASK A POSTDOC ============ -->
+<section class="section section-light" id="ask">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Ask a Postdoc</h2>
+			<p>Have a question about life as a postdoc in Boston? Send it to us and a volunteer postdoc will reply, usually within [two weeks]. We can share our experience of neighborhoods, costs, lab culture and settling in. We can't advise on visas, contracts or legal matters, but we'll point you to the right office.</p>
+		</div></div>
+		<div class="box pib-form-wrap">
+			{{ formStart("Ask a Postdoc", site, social_media) }}
+			<div class="columns"><div class="column">{{ field("ask-name", "Name (optional)", name="name") }}</div><div class="column">{{ field("ask-email", "Email", "email", true, name="email") }}</div></div>
+			<div class="columns"><div class="column">{{ field("ask-from", "Where are you moving from?", name="moving_from") }}</div><div class="column">{{ field("ask-inst", "Institution (if known)", name="institution") }}</div></div>
+			{{ field("ask-question", "Your question", "textarea", true, "e.g. Which neighborhoods are easy to reach from the Longwood Medical Area?", name="question") }}
+			<p class="is-size-7 mb-3">A volunteer postdoc will usually reply within [two weeks]. We can't give visa, legal or contract advice.</p>
+			{{ formEnd("Ask a question", site, social_media) }}
+		</div>
+	</div>
+</section>
+
+<!-- ============ HOUSING, NEIGHBORHOODS AND LIVING COSTS ============ -->
+<section class="section section-dark" id="housing">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Housing, neighborhoods and living costs</h2>
+			<p>Housing is the biggest cost of living in Boston, and the rental market is busiest in late summer. Many newcomers start with a short-term rental and sign a longer lease once they know their commute. Public transit (the "T") connects most neighborhoods: a subway ride costs $2.40, a bus ride $1.70, and an unlimited monthly LinkPass $90 (MBTA, December 2026). Ask your employer whether it subsidizes transit passes.</p>
+		</div></div>
+		<div class="table-container mt-4" tabindex="0" role="region" aria-label="Rents by neighborhood (scrolls sideways)">
+			<table class="table is-fullwidth pib-table">
+				<thead><tr><th scope="col">Neighborhood</th><th scope="col">1-bedroom (average)</th><th scope="col">2-bedroom (average)</th><th scope="col">Transit</th><th scope="col">Close to</th></tr></thead>
+				<tbody>
+					{% for n in neighborhoods %}
+					<tr><th scope="row">{{ n.area }}</th><td>{{ n.rent_1br }}</td><td>{{ n.rent_2br }}</td><td>{{ n.transit }}</td><td>{{ n.close_to }}</td></tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+		<p class="is-size-7">Source: <a href="https://www.spoteasy.com/blog/boston-rental-prices-by-neighborhood" target="_blank" rel="noopener noreferrer">Spot Easy, Boston Rental Market Report, November 2026 (published 3 December 2026). Average asking rents for listed apartments; actual rents vary.</a></p>
+	</div>
+</section>
+
+<!-- ============ VISAS, TAXES AND PAPERWORK ============ -->
+<section class="section section-light" id="visas">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Visas, taxes and paperwork</h2>
+			<p>Your institution's international office manages your visa and is your first contact for anything about immigration status, travel or changing jobs. For taxes, many institutions offer guidance for international researchers each spring. Reliable official sources:</p>
+			<ul class="checklist">
+				<li>U.S. Citizenship and Immigration Services: uscis.gov</li>
+				<li>J-1 Exchange Visitor Program (U.S. State Department): j1visa.state.gov</li>
+				<li>IRS information for nonresident aliens: irs.gov</li>
+				<li>Social Security numbers: ssa.gov</li>
+				<li>Massachusetts driver's licenses (RMV): mass.gov/rmv</li>
+			</ul>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ YOUR FIRST 90 DAYS ============ -->
+<section class="section section-dark" id="first90">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Your first 90 days</h2>
+			<ol class="timeline">
+				<li><strong>Week 1:</strong> Complete onboarding and connect with your institution's postdoc office.</li>
+				<li><strong>First month:</strong> Discuss expectations and career goals with your supervisor.</li>
+				<li><strong>First month:</strong> Come to a community event and meet researchers outside your lab.</li>
+				<li><strong>By month three:</strong> Set your professional goals for the year and build a support network.</li>
+			</ol>
+		</div></div>
+	</div>
+</section>
+
+<!-- ============ ARRIVAL BUDDY ============ -->
+<section class="section section-light" id="buddy">
+	<div class="container">
+		<div class="columns"><div class="column is-9">
+			<h2 class="title is-3">Arrival Buddy</h2>
+			<p>We're planning to pair new arrivals with an experienced Boston postdoc for a coffee and a few honest answers in your first weeks. This is a future program, not yet an active service. Join our mailing list to hear when it opens.</p>
+		</div></div>
+		<div class="buttons mt-4">
+			{{ button("Tell me when it opens", site.links.arrival_buddy_form, "", "is-primary", true) }}
+		</div>
+	</div>
+</section>
+

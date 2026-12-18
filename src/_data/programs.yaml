@@ -1,0 +1,33 @@
+# "What we do" cards on the Home page.
+# Schema: id, title, summary, link, icon (Font Awesome class), photo (a spot in photos.yaml)
+
+- id: connect
+  title: Community
+  summary: Social events, peer support and Lab Notes, our space for sharing stories.
+  link: for-postdocs.html#community
+  icon: fas fa-people-group
+  photo: home-card-community
+- id: collaborate
+  title: Research Collaboration
+  summary: Find the expertise, ideas and mentors you're missing, across institutions.
+  link: for-postdocs.html#research
+  icon: fas fa-handshake
+  photo: home-card-research
+- id: grow
+  title: Careers & Innovation
+  summary: Academic and industry paths, leadership, startups and translational research.
+  link: for-postdocs.html#careers
+  icon: fas fa-seedling
+  photo: home-card-careers
+- id: create
+  title: Open Mic
+  summary: 'Music, postdoc stories and creative talents: a stage for the person behind the researcher.'
+  link: open-mic.html
+  icon: fas fa-microphone
+  photo: home-card-openmic
+- id: arrive
+  title: Coming to Boston
+  summary: Practical, peer-written help for researchers moving to the city.
+  link: coming-to-boston.html
+  icon: fas fa-plane-arrival
+  photo: home-card-boston

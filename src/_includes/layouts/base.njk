@@ -1,25 +1,38 @@
-{% import "forms.njk" as forms %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 	<meta charset="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	{# Each page sets `title` and `description` in its front matter. #}
-	<title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
-	<meta name="description" content="{{ description or site.description }}" />
-	<meta property="og:title" content="{{ title or site.name }}" />
-	<meta property="og:description" content="{{ description or site.description }}" />
+	<title>{{ title }}</title>
+	<meta name="description" content="{{ description }}" />
+	<meta property="og:title" content="{{ title }}" />
+	<meta property="og:description" content="{{ description }}" />
 	<meta property="og:type" content="website" />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" />
-	<link rel="stylesheet" href="css/site.css" />
+	<!-- Bulma Version 1, compiled locally with our brand color as $primary -->
+	<link rel="stylesheet" href="css/bulma.css" />
+	<link rel="stylesheet" type="text/css" href="css/showcase.css" />
+	<link
+	rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+	integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+	crossorigin="anonymous"
+	referrerpolicy="no-referrer"
+	/>
 	<link rel="icon" type="image/png" href="favicon.png" />
 </head>
+
 <body>
 	<a class="skip-link" href="#main-content">Skip to main content</a>
 
-	{% include "partials/header.njk" %}
+	<!-- Begin Scroll Up Button -->
+	<button id="toTop" title="Go to top" aria-label="Go to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+		<i class="fas fa-angle-up" aria-hidden="true"></i>
+	</button>
+	<!-- End Scroll Up Button -->
+
+	{% include "partials/navbar.njk" %}
 
 	<main id="main-content">
 		{{ content | safe }}
@@ -27,75 +40,27 @@
 
 	{% include "partials/footer.njk" %}
 
-	{# ---------- Pop-up windows (native <dialog>) ---------- #}
-	<dialog class="modal" id="dlg-join" aria-labelledby="dlg-join-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		{{ forms.join(site) }}
-	</dialog>
+	{% include "contact-form-modal.njk" %}
+	{% include "join-modal.njk" %}
+	{% include "institutions-list-modal.njk" %}
+	{% include "terms-of-service-modal.njk" %}
+	{% include "accessibility-statement-modal.njk" %}
+	{% include "member-modals.njk" %}
+	{% include "form-modals.njk" %}
 
-	{% set community = pages.community %}
-	{% set labs = community.sections | findSection("labnotes") %}
-	<dialog class="modal" id="dlg-lab-notes" aria-labelledby="dlg-lab-notes-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		{{ forms.labNotes(labs.cards, site) }}
-	</dialog>
-
-	{% set om = community.sections | findSection("openmic") %}
-	{% for pt in om.parts %}
-	<dialog class="modal" id="dlg-om-{{ pt.key }}" aria-labelledby="dlg-om-{{ pt.key }}-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		{{ forms.openMic(pt, site) }}
-	</dialog>
-	{% endfor %}
-
-	<dialog class="modal" id="dlg-soon" aria-labelledby="dlg-soon-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		<div class="eyebrow">Coming soon</div>
-		<h2 id="dlg-soon-title">This is opening soon</h2>
-		<p>We're a volunteer team and this sign-up isn't open yet. Join the community and you'll be the first to hear when it starts.</p>
-		<div class="btns"><a class="btn btn-gold" href="#join" data-dialog="join">Join for free</a><button class="btn btn-ghost" type="button" data-close>Close</button></div>
-	</dialog>
-
-	{% for m in team.members %}
-	<dialog class="modal" id="dlg-member-{{ loop.index }}" aria-labelledby="dlg-member-{{ loop.index }}-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		<div class="member-head">
-			{% if m.photo %}<img class="avatar avatar-md" src="{{ m.photo }}" alt="" />{% else %}<span class="avatar avatar-md" aria-hidden="true">{{ m.first | initial }}</span>{% endif %}
-			<div>
-				<h2 id="dlg-member-{{ loop.index }}-title">{{ m.name }}</h2>
-				<div class="role">{{ m.role }}</div>
-			</div>
-		</div>
-		<p>{{ m.about | md | safe }}</p>
-		<dl class="facts">
-			<dt>Position</dt><dd>{{ m.position }}</dd>
-			{% if m.dept %}<dt>Department/Lab</dt><dd>{{ m.dept }}</dd>{% endif %}
-			<dt>Leads</dt><dd>{{ m.leads }}</dd>
-			<dt>Ask me about</dt><dd>{{ m.ask }}</dd>
-			{% if m.outside %}<dt>Outside the lab</dt><dd>{{ m.outside }}</dd>{% endif %}
-			{% set hasLink = false %}{% for l in m.links %}{% if l.url %}{% set hasLink = true %}{% endif %}{% endfor %}
-			<dt{% if not hasLink %} class="review-only"{% endif %}>Connect</dt>
-			<dd{% if not hasLink %} class="review-only"{% endif %}>{% for l in m.links %}{% if l.url %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% else %}<span class="review-only">[{{ l.label }}]</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</dd>
-		</dl>
-		{% if not m.photo %}<p class="note review-only">Photo placeholder. Profile to be approved by {{ m.first }} before publishing.</p>{% endif %}
-	</dialog>
-	{% endfor %}
-
-	<dialog class="modal" id="dlg-accessibility" aria-labelledby="dlg-accessibility-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		<h2 id="dlg-accessibility-title">Accessibility statement</h2>
-		<div class="prose">{{ accessibility_statement | safe }}</div>
-	</dialog>
-	<dialog class="modal" id="dlg-terms" aria-labelledby="dlg-terms-title">
-		<button class="x" type="button" aria-label="Close" data-close>&times;</button>
-		<h2 id="dlg-terms-title">Terms of service</h2>
-		<div class="prose">{{ terms_of_service | safe }}</div>
-	</dialog>
-
-	{% if site.review_mode %}
-	<label class="review-bar"><input type="checkbox" id="reviewToggle" /> Show draft status labels</label>
-	{% endif %}
-
-	<script src="js/site.js"></script>
+	<!-- Scripts -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+	<link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
+	<script src="js/showcase.js"></script>
+	<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+	<script>
+		AOS.init({
+			easing: "ease-out",
+			duration: 800,
+			once: true,
+		});
+	</script>
 </body>
 </html>

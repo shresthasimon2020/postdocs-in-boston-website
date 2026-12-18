@@ -1,27 +1,35 @@
-# Upcoming events, shown on Home and Community.
-# rsvp: link to the RSVP page (Eventbrite, Luma, Google Form...). Empty = button hidden.
-# sample: true shows a small "Sample event" note. Remove it for real events.
-# When an event is over, delete it here and add a recap to past_events.yaml.
+# Upcoming events, shown on Home (next three) and the Events page.
+# Until the Google Calendar feed is connected, add events here by hand.
+# Past events: move them to past_events.yaml with a short recap.
+#
+# Schema per event:
+#   title:       string, required
+#   date:        "YYYY-MM-DD", required
+#   time:        string, e.g. "6:00-8:00 PM"
+#   venue:       string
+#   neighborhood: string
+#   type:        one of the ids in event_types.yaml (social, collaborate, career, lab-notes, newcomers)
+#   summary:     one or two sentences
+#   cost:        e.g. "Free"
+#   rsvp_url:    link to RSVP (leave empty to hide the button)
+#   agenda:      optional list of { time, item }
+#   speakers:    optional list of { name, role, institution, photo }
+#   sponsors:    optional list of { name, url }
+#
+# Example (remove the "#" signs to use it):
+# - title: "Winter Warm-Up Social"
+#   date: "2027-01-15"
+#   time: "6:00-8:00 PM"
+#   venue: "[Venue]"
+#   neighborhood: "Cambridge"
+#   type: social
+#   summary: "Relaxed evening to meet postdocs from across the city. Come alone; you won't stay that way."
+#   cost: "Free"
+#   rsvp_url: ""
+#   agenda:
+#     - { time: "6:00", item: "Arrivals and welcome" }
+#     - { time: "6:20", item: "Lightning introductions" }
+#     - { time: "6:45", item: "Open networking" }
+#     - { time: "8:00", item: "Wrap-up and group photo" }
 
-events:
-  - date: "[Date]"
-    title: "Postdoc Social: [Neighborhood]"
-    place: "[Venue], Boston"
-    type: Social
-    text: A relaxed evening to meet postdocs from across the city. Come on your own; you won't stay on your own for long.
-    rsvp: ""
-    sample: true
-  - date: "[Date]"
-    title: Research Exchange Night
-    place: "[Venue], Cambridge"
-    type: Research
-    text: Short talks from postdocs in different fields, then open conversation.
-    rsvp: ""
-    sample: true
-  - date: "[Date]"
-    title: "Career Conversation: Moving to Industry"
-    place: "[Venue], Boston"
-    type: Career
-    text: An honest conversation with scientists who made the move from academia.
-    rsvp: ""
-    sample: true
+[]

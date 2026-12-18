@@ -1,0 +1,100 @@
+---
+title: "Events · Postdocs in Boston"
+description: "Relaxed socials and career and networking events around Boston and Cambridge, where postdocs from different institutions and fields meet."
+permalink: "events.html"
+layout: "layouts/base.njk"
+---
+{% from "macros.njk" import button, modalButton, eyebrow, pastCard %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="hero is-small page-header">
+	<div class="hero-body">
+		<div class="container">
+			{{ eyebrow("Events") }}
+			<h1 class="title is-2 has-text-white">Come on your own. You <em>won't</em> stay on your own for long.</h1>
+			<p class="subtitle is-5 has-text-white">We hold relaxed social evenings and career and networking events around Boston and Cambridge, where postdocs from different institutions and fields meet over food and conversation.</p>
+			<div class="buttons mt-4">
+				{{ modalButton("Join the community", "join-modal", "fas fa-user-plus", "is-warning") }}
+				{{ button("Add our calendar", site.links.google_calendar, "fas fa-calendar-plus", "is-white is-outlined", true) }}
+			</div>
+			<nav class="tags mt-4 page-jump" aria-label="On this page">
+				<a class="tag is-medium is-white is-rounded" href="#upcoming">Upcoming events</a>
+				<a class="tag is-medium is-white is-rounded" href="#first-time">First time?</a>
+				<a class="tag is-medium is-white is-rounded" href="#past-events">Past events</a>
+			</nav>
+		</div>
+	</div>
+</section>
+
+<!-- ============ UPCOMING (events.yaml, sorted by date automatically) ============ -->
+<section class="section section-light" id="upcoming">
+	<div class="container">
+		<h2 class="title is-3">Upcoming events</h2>
+
+		<div class="tags event-filters" role="group" aria-label="Filter events by type">
+			<button class="tag is-medium is-dark event-filter is-selected" data-filter="all" aria-pressed="true">All</button>
+			{% for t in event_types %}
+			<button class="tag is-medium {{ t.tag }} is-light event-filter" data-filter="{{ t.id }}" aria-pressed="false">{{ t.label }}</button>
+			{% endfor %}
+		</div>
+
+		{% set upcoming_events = events | upcoming %}
+		{% if upcoming_events | length %}
+		<div class="columns is-multiline mt-3" id="event-list">
+			{% for event in upcoming_events %}{% include "event-card.njk" %}{% endfor %}
+		</div>
+		{% else %}
+		<div class="notification is-light empty-state">
+			<p>New events are on the way. Join the community and you'll hear about the next one first.</p>
+			<div class="buttons mt-3">
+				{{ modalButton("Join for free", "join-modal", "fas fa-user-plus", "is-primary") }}
+			</div>
+		</div>
+		{% endif %}
+	</div>
+</section>
+
+<!-- ============ FIRST TIME ============ -->
+<section class="section section-dark" id="first-time">
+	<div class="container">
+		<div class="columns">
+			<div class="column is-8">
+				{{ eyebrow("New here?") }}
+				<h2 class="title is-3">First time at an event?</h2>
+				<p>You don't need to bring anyone. If it's your first time, say hello to a host and we'll introduce you around. <!-- TO CONFIRM: how hosts can be recognized (badge, lanyard or sticker) --></p>
+				<p class="mt-3">Every event follows our <a href="about.html#guidelines">community guidelines</a>.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ============ PAST EVENTS (past_events.yaml; each card opens its own story page) ============ -->
+<section class="section section-light" id="past-events">
+	<div class="container">
+		{{ eyebrow("Building connections, sharing experiences, and growing together") }}
+		<h2 class="title is-3">Past events</h2>
+		<div class="columns"><div class="column is-9">
+			<p>A strong research community grows when people have the chance to meet, exchange ideas and feel connected beyond their own labs.</p>
+			<p class="mt-3">Our events bring researchers together across institutions, disciplines and career stages, from relaxed social evenings to honest career conversations with industry leaders. Here's what we've done so far.</p>
+		</div></div>
+		<div class="columns is-multiline mt-3">
+			{% for e in past_events | newestFirst %}{{ pastCard(e) }}{% endfor %}
+		</div>
+	</div>
+</section>
+
+<!-- ============ MORE THAN EVENTS ============ -->
+<section class="section cta-band" id="more-than-events">
+	<div class="container has-text-centered">
+		<h2 class="title is-3 has-text-white">More than events</h2>
+		<p class="has-text-white">Every gathering is a chance to make a new connection, hear a different perspective, or find someone who understands the postdoc journey. From our first social evenings to the launch of our Career &amp; Networking Series, we're building a place where postdocs connect across disciplines, explore new opportunities, support one another and enjoy life beyond the lab.</p>
+		<p class="has-text-white mt-3">We look forward to welcoming more researchers, speakers, partners and organizations as our community grows.</p>
+		<p class="has-text-warning has-text-weight-bold mt-4">Want to be part of our next event?</p>
+		<p class="has-text-white">Join our community to hear about upcoming social gatherings, career conversations, research collaborations and professional development opportunities.</p>
+		<div class="buttons is-centered mt-4">
+			{{ modalButton("Join Our Community", "join-modal", "fas fa-user-plus", "is-warning is-medium") }}
+			<a class="button is-white is-outlined is-medium" href="#upcoming">Explore Upcoming Events</a>
+			<a class="button is-white is-outlined is-medium" href="partner-with-us.html">Partner With Us</a>
+		</div>
+	</div>
+</section>
