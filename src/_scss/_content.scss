@@ -882,3 +882,5 @@ html.side-menu-locked { overflow: hidden; }
 }
 .side-menu__mail { margin-top: 0.7rem; text-align: center; font-size: 0.85rem; a { color: #f0e8d4 !important; } }
 @media (prefers-reduced-motion: reduce) { .side-menu, .side-menu-backdrop { transition: none; } }
+
+.side-menu[hidden], .side-menu-backdrop[hidden] { display: none !important; }

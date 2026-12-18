@@ -7,14 +7,12 @@ document.addEventListener("DOMContentLoaded", function () {
   function open() {
     menu.hidden = false; backdrop.hidden = false;
     requestAnimationFrame(function () { menu.classList.add("is-open"); backdrop.classList.add("is-open"); });
-    menu.setAttribute("aria-hidden", "false");
     toggle.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("side-menu-locked");
     var first = menu.querySelector(".side-menu__close"); if (first) first.focus();
   }
   function close(returnFocus) {
     menu.classList.remove("is-open"); backdrop.classList.remove("is-open");
-    menu.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
     document.documentElement.classList.remove("side-menu-locked");
     setTimeout(function () { menu.hidden = true; backdrop.hidden = true; }, 250);
