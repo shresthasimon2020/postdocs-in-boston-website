@@ -39,6 +39,34 @@ nav:
     url: "about.html"
     path: "/about.html"
 
+# Home page tab bar (just below the big banner). One entry per tab.
+# icon = a Font Awesome 6 class (fontawesome.com/icons), hint = one short line.
+home_tabs:
+  - label: "Events"
+    url: "events.html"
+    icon: "fas fa-calendar-days"
+    hint: "What's on next"
+  - label: "For Postdocs"
+    url: "for-postdocs.html"
+    icon: "fas fa-user-graduate"
+    hint: "Community and careers"
+  - label: "Coming to Boston"
+    url: "coming-to-boston.html"
+    icon: "fas fa-map-location-dot"
+    hint: "Your first 90 days"
+  - label: "Partner With Us"
+    url: "partner-with-us.html"
+    icon: "fas fa-handshake"
+    hint: "Institutions and sponsors"
+  - label: "Open Mic"
+    url: "open-mic.html"
+    icon: "fas fa-microphone-lines"
+    hint: "Music, stories, creativity"
+  - label: "About"
+    url: "about.html"
+    icon: "fas fa-circle-info"
+    hint: "Who we are"
+
 # Contact addresses. TO CONFIRM before launch.
 email:
   general: ""        # e.g. hello@postdocsinboston.org

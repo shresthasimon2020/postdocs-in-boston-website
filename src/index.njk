@@ -33,6 +33,25 @@ layout: "layouts/base.njk"
 	</div>
 </section>
 
+<!-- ============ TAB BAR (edit in site.yaml -> home_tabs) ============ -->
+<nav class="home-tabs" aria-label="Explore the site">
+	<div class="container">
+		<ul class="home-tabs__list">
+			{% for t in site.home_tabs %}
+			<li>
+				<a class="home-tabs__tab" href="{{ t.url }}">
+					<span class="home-tabs__icon" aria-hidden="true"><i class="{{ t.icon }}"></i></span>
+					<span class="home-tabs__text">
+						<span class="home-tabs__label">{{ t.label }}</span>
+						{% if t.hint %}<span class="home-tabs__hint">{{ t.hint }}</span>{% endif %}
+					</span>
+				</a>
+			</li>
+			{% endfor %}
+		</ul>
+	</div>
+</nav>
+
 <!-- ============ PROOF STRIP (numbers come from site.yaml -> stats; empty = hidden) ============ -->
 <section class="section proof-strip py-5">
 	<div class="container">

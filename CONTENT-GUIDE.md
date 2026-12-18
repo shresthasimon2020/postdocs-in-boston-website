@@ -21,7 +21,7 @@ same style, files and rules. Run `npm install` and `npm run build`.
 
 | I want to change… | Edit this file |
 |---|---|
-| Menu, contact emails, all form/button links, Home numbers, contact form key | `src/_data/site.yaml` |
+| Menu, Home tab bar under the banner (`home_tabs`), contact emails, all form/button links, Home numbers, contact form key | `src/_data/site.yaml` |
 | Page text (headlines, paragraphs) | `src/index.njk`, `src/events.njk`, `src/for-postdocs.njk`, `src/open-mic.njk`, `src/coming-to-boston.njk`, `src/partner-with-us.njk`, `src/about.njk` |
 | "Find your place" cards (Community, Research, Careers, Open Mic, Coming to Boston) | `src/_data/programs.yaml` |
 | Upcoming events | `src/_data/events.yaml` |
