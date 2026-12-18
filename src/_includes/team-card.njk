@@ -1,6 +1,6 @@
 						<div class="column is-one-fifth-desktop is-half-tablet is-full-mobile has-text-centered">
 							<figure class="image is-1by1 work-item" style="background-image: url('{{ member | avatarUrl }}');"></figure>
-							<p class="heading"><strong>{{ member.first_name }} {{ member.last_name }}</strong></p>
+							<p class="heading"><strong>{{ member.first_name }}{% if member.middle %} {{ member.middle }}{% endif %} {{ member.last_name }}{% if member.credentials %}, {{ member.credentials }}{% endif %}</strong></p>
 							{% if member.title %}<p class="subheading">{{ member.title }}</p>{% endif %}
 							{% if member.domains %}<p class="is-size-7">{{ member.domains | join(" &middot; ") | safe }}</p>{% endif %}
 							{% if member.bio %}<p class="is-size-7 mt-2">{{ member.bio }}</p>{% endif %}

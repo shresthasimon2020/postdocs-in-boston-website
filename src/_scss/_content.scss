@@ -689,6 +689,22 @@ $tab-blue-hover-bot: #133f7a;
   line-height: 1.45;
   color: #dfe7f2;
 }
+.profile-card__creds { font-weight: 600; font-size: 0.8em; color: #f1d77c; white-space: nowrap; }
+.profile-card__quote {
+  margin: 1.4rem 0 0.4rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid $color-gold;
+  border-radius: 0 10px 10px 0;
+  background: #fbf6e6;
+  p {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: $color-navy;
+  }
+  footer { margin-top: 0.35rem; font-size: 0.85rem; color: #5b4a12; &::before { content: "— "; } }
+}
 .profile-card__body { padding: 1.6rem 1.75rem 1.4rem !important; }
 .profile-card__h {
   font-family: 'Montserrat', 'Roboto', sans-serif;

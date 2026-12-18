@@ -33,7 +33,7 @@ Square, at least 800 x 800 px, face centred. Until set, the card shows a generat
 | Person | Suggested file |
 |---|---|
 | Tharshika Thavayogarajah | `images/team/tharshika.jpg` |
-| Yeganeh Farsi | `images/team/yeganeh.jpg` |
+| Yeganeh Farshi | `images/team/yeganeh.jpg` |
 | Anju Yadav | `images/team/anju.jpg` |
 | Jitendra Shrestha | `images/team/jitendra.jpg` |
 | Olivier Clerc | `images/team/olivier.jpg` |

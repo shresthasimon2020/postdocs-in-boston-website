@@ -1,7 +1,7 @@
 {# "View profile" pop-ups for the board, from team.yaml (avatar, title, position, profile, department, domains, ask_me_about, outside_the_lab).
    Anything still in [square brackets] (TO CONFIRM) is left out of the pop-up. #}
 {% for member in team %}{% if member.profile %}
-{% set full_name = member.first_name ~ " " ~ member.last_name %}
+{% set full_name = member.first_name ~ (" " ~ member.middle if member.middle else "") ~ " " ~ member.last_name %}
 <div id="member-{{ member.first_name | lower }}-modal" class="modal profile-modal">
 	<div class="modal-background"></div>
 	<div class="modal-card profile-card" role="dialog" aria-modal="true" aria-labelledby="member-{{ member.first_name | lower }}-name">
@@ -10,13 +10,29 @@
 			<figure class="profile-card__photo">
 				<img src="{{ member | avatarUrl }}" alt="Headshot of {{ full_name }}" width="160" height="160" />
 			</figure>
-			<h2 class="profile-card__name" id="member-{{ member.first_name | lower }}-name">{{ full_name }}</h2>
+			<h2 class="profile-card__name" id="member-{{ member.first_name | lower }}-name">{{ full_name }}{% if member.credentials %}<span class="profile-card__creds">, {{ member.credentials }}</span>{% endif %}</h2>
 			{% if member.title %}<p class="profile-card__role">{{ member.title }}</p>{% endif %}
 			{% if member.position %}<p class="profile-card__position">{{ member.position }}</p>{% endif %}
 		</header>
 		<section class="modal-card-body profile-card__body" tabindex="0" aria-label="Profile of {{ full_name }}">
 			<h3 class="profile-card__h">About</h3>
 			<p class="profile-card__bio">{{ member.profile }}</p>
+
+			{% if member.quote %}
+			<blockquote class="profile-card__quote">
+				<p>“{{ member.quote }}”</p>
+				{% if member.quote_by %}<footer>{{ member.quote_by }}</footer>{% endif %}
+			</blockquote>
+			{% endif %}
+
+			{% if member.why_board %}
+			<h3 class="profile-card__h mt-5">Why I'm on the board</h3>
+			<p class="profile-card__bio">{{ member.why_board }}</p>
+			{% endif %}
+			{% if member.one_thing %}
+			<h3 class="profile-card__h mt-5">One thing about me</h3>
+			<p class="profile-card__bio">{{ member.one_thing }}</p>
+			{% endif %}
 
 			<dl class="profile-card__facts">
 				{% if member.department and member.department[0] != "[" %}
