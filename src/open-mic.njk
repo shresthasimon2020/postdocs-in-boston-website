@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Open Mic
+description: "Music, postdoc stories and creative talents: a stage for the person behind the researcher."
+permalink: /open-mic.html
+---
+{# Same content as the Open Mic section on Community (pages/community.yaml, id: open-mic). #}
+{% import "macros.njk" as m %}
+{% set s = pages.community.sections | findSection("openmic") %}
+
+<section class="banner page-banner">
+	{{ m.photo("banner-open-mic", photos) }}
+	<div class="wrap">
+		<div class="eyebrow eyebrow-gold">Community · Lab Notes</div>
+		<h1>{{ s.title }}</h1>
+		<p>{{ s.tagline }}</p>
+	</div>
+</section>
+
+{{ m.openMic(s, photos, site, true) }}
+
+<section class="section">
+	<div class="wrap">
+		<div class="band gold">
+			<div><h2>Come to listen, too</h2><p>Join the community to hear about the next Open Mic night and jam session.</p></div>
+			<div class="btns btns-end"><a class="btn btn-navy" href="#join" data-dialog="join">Join for free</a><a class="btn btn-ghost" href="community.html#lab-notes">More Lab Notes</a></div>
+		</div>
+	</div>
+</section>

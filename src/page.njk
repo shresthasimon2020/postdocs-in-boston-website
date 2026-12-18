@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: site.page_order
+  size: 1
+  alias: pid
+permalink: "/{{ pages[pid].slug }}.html"
+eleventyComputed:
+  title: "{{ pages[pid].title }}"
+  description: "{{ pages[pid].intro }}"
+---
+{#
+	One template for all content pages (Community, Research, Careers,
+	Coming to Boston, Our Team, Partner with Us). Text: src/_data/pages/<id>.yaml
+#}
+{% import "macros.njk" as m %}
+{% set p = pages[pid] %}
+{% set d = { site: site, photos: photos, events: events, past_events: past_events, rents: rents, team: team } %}
+
+<section class="banner page-banner">
+	{{ m.photo(p.photo, photos) }}
+	<div class="wrap">
+		<div class="eyebrow eyebrow-gold">{{ p.eyebrow }}</div>
+		<h1>{{ p.title }}</h1>
+		<p>{{ p.intro }}</p>
+	</div>
+</section>
+
+<nav class="subnav" aria-label="On this page">
+	<div class="wrap">
+		{% for s in p | allSections %}<a class="chip" href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}
+		{% if pid == "community" %}<a class="chip chip-gold" href="open-mic.html">Open Mic page →</a>{% endif %}
+	</div>
+</nav>
+
+<div class="sections">
+{% if p.groups %}
+	{% for g in p.groups %}
+	<div class="wrap group-title"><h2 class="group-h"><span>{{ g.title }}</span></h2></div>
+	{% for s in g.sections %}{{ m.section(s, d) }}{% endfor %}
+	{% endfor %}
+{% else %}
+	{% for s in p.sections %}{{ m.section(s, d) }}{% endfor %}
+{% endif %}
+</div>
+
+<section class="section">
+	<div class="wrap">
+		<div class="band gold">
+			<div><h2>Want to help with this?</h2><p>We are a volunteer team and always welcome new people.</p></div>
+			<div class="btns btns-end"><a class="btn btn-navy" href="#join" data-dialog="join">Volunteer with us</a></div>
+		</div>
+	</div>
+</section>

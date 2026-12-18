@@ -1,0 +1,39 @@
+# Home page text. Photos are chosen in photos.yaml.
+
+welcome:
+  title: Boston's postdoc community, beyond the lab.
+  text: We are a volunteer community run by postdocs. We bring together researchers from Boston's universities, hospitals, institutes and companies to meet, share ideas and grow together.
+  buttons:
+    - Join us
+    - See upcoming events
+  status: READY
+  photo: home-hero
+why:
+  title: Why we exist
+  text: "Boston has thousands of postdocs, spread across dozens of institutions. Most of us spend our days in one lab, and many of us arrived from another country without a network. Our institutions do valuable work for their own researchers. We focus on the space in between: meeting the postdoc two buildings away, in another field, at another institution."
+  status: READY
+  photo: home-why
+highlights:
+  - title: Community
+    text: Social events, peer support and Lab Notes, our space for sharing stories.
+    page: community.html
+    photo: home-card-community
+  - title: Research Collaboration
+    text: Find the expertise, ideas and mentors you're missing, across institutions.
+    page: research.html
+    photo: home-card-research
+  - title: Careers & Innovation
+    text: Academic and industry paths, leadership, startups and translational research.
+    page: careers.html
+    photo: home-card-careers
+  - title: Coming to Boston
+    text: Practical, peer-written help for researchers moving to the city.
+    page: coming-to-boston.html
+    photo: home-card-boston
+join:
+  title: Join the community
+  text: Joining is free. You'll get invitations to our events and occasional news. Want to help organize? Tick the volunteer box when you join.
+  buttons:
+    - Join for free
+    - Volunteer with us
+  status: READY

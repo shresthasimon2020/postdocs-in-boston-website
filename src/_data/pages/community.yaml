@@ -1,0 +1,151 @@
+# Content for the "Community" page (community.html).
+# Each section becomes a block on the page and a chip in the sub-menu.
+# **text** = bold. status: READY | SOON | PROPOSED | CONFIRM (shown only with "Show draft status").
+# button.link: "join" (join form), "#section-id", "form:lab-notes", a page like "open-mic.html",
+#              or "links.<name>" (a link from site.yaml; if empty the button says "coming soon").
+
+title: Community
+slug: community
+eyebrow: Postdocs in Boston
+photo: banner-community
+intro: "A postdoc can be a lonely stage: new city, new lab, no classmates. Our community is here so that nobody has to do it alone."
+sections:
+  - id: social-events
+    title: Upcoming events
+    status: READY
+    events: true
+    body:
+      - We hold relaxed social evenings and career and networking events around Boston and Cambridge, where postdocs from different institutions and fields meet over food and conversation. You don't need to bring anyone. If it's your first time, say hello to a host and we'll introduce you around.
+  - id: past-events
+    title: Past events
+    status: CONFIRM
+    past: true
+  - id: peer-support
+    title: Peer support
+    status: SOON
+    body:
+      - "Some things are easier to talk about with someone who's been there: a stuck project, a tough job market, a visa worry, missing home. We're planning small peer groups where postdocs from different institutions meet regularly to share advice and support."
+      - For confidential or urgent help, please contact your institution's postdoc office, ombudsperson or employee assistance program. In a crisis, call or text 988.
+    button:
+      label: Tell me when it starts
+      link: links.peer_support_form
+  - id: friendships
+    title: Lasting friendships
+    status: READY
+    body:
+      - Many of us came to Boston knowing no one. The friendships made at our events often outlast the postdoc itself. The people you meet here may become collaborators, co-founders, or simply the friends who help you move apartments.
+  - id: belonging
+    title: A sense of belonging
+    status: READY
+    body:
+      - Whatever your field, home country, institution or career plans, you belong here. We're especially glad to welcome people who are new to Boston. Our community guidelines keep every event friendly, respectful and open to all.
+    button:
+      label: Read our community guidelines
+      link: "#guidelines"
+  - id: guidelines
+    title: Our Community Guidelines
+    status: READY
+    body:
+      - Postdocs in Boston is a welcoming space for researchers from different backgrounds, disciplines, and institutions to connect, share experiences, and support one another.
+      - "We ask all members, guests, and participants to:"
+    list:
+      - "**Be respectful:** Treat everyone with kindness. Respect different backgrounds, opinions, and experiences."
+      - "**Be inclusive:** Help create an environment where everyone feels welcome and comfortable participating."
+      - "**Respect privacy:** Do not share personal conversations, photographs, recordings, or private information without permission."
+      - "**Share responsibly:** Give credit to others and do not share confidential or unpublished research without authorization."
+      - "**Keep it professional:** Avoid harassment, discrimination, bullying, unsolicited advertising, and inappropriate behavior."
+      - "**Participate positively:** Support fellow researchers, exchange ideas, and contribute to a friendly community."
+    after:
+      - Photography, interviews, and recordings for public content require appropriate permission.
+      - Postdocs in Boston reserves the right to remove inappropriate content or restrict participation when these guidelines are not followed.
+      - "**Our goal is simple: respect one another, support one another, and build a community where everyone belongs.**"
+  - id: lab-notes
+    title: Lab Notes
+    status: PROPOSED
+    labnotes: true
+    body:
+      - "Lab Notes is where postdocs share what research life is really like: the wins, the setbacks and everything in between. Read stories from other postdocs, share your own, or take the stage at an open mic night. Every written submission is read by a volunteer editor before it's published."
+    cards:
+      - title: Open Mic
+        text: Music, recorded postdoc stories and creative talents. See Open Mic below.
+        status: PROPOSED
+        link: open-mic.html
+      - title: Share Your Story
+        text: Your path into research, your move to Boston, a moment that changed your direction.
+        status: PROPOSED
+        link: form:lab-notes
+      - title: Research Experiences
+        text: What a day, an experiment or a field season really looked like.
+        status: PROPOSED
+        link: form:lab-notes
+      - title: Lessons from Failure
+        text: The rejected paper, the failed experiment, and what came next.
+        status: PROPOSED
+        link: form:lab-notes
+      - title: Tips and Advice
+        text: Practical tips that saved you time, stress or money.
+        status: PROPOSED
+        link: form:lab-notes
+      - title: Anonymous Contributions
+        text: Share something difficult without your name. We remove identifying details before publishing.
+        status: PROPOSED
+        link: form:lab-notes
+    button:
+      label: Share your story
+      link: form:lab-notes
+  - id: open-mic
+    title: Open Mic
+    status: PROPOSED
+    openmic: true
+    tagline: Science is a big part of our lives, but it isn't the whole story.
+    body:
+      - Behind every researcher is a person with interests, talents, experiences, and stories worth sharing. Open Mic is a space for postdocs to express themselves, discover each other's creativity, and connect beyond the lab.
+      - Whether you love music, have a story to tell, or enjoy performing, there's a place for you here.
+    parts:
+      - key: music
+        title: Music
+        tagline: Bring your music. Find your people. Let's make something together.
+        body:
+          - Do you love singing or playing a musical instrument? Whether you're an experienced musician or simply enjoy making music, we'd love to hear from you.
+          - We're bringing together postdocs who are interested in singing, playing instruments, and joining relaxed jamming sessions with other musicians across Boston.
+          - You don't need to be a professional. Just bring your enthusiasm and love for music!
+        button: Join a Music Session
+        note: "Registration: Tell us what instrument you play, whether you sing, and what kind of music you enjoy."
+        fields: Name · Email · Instrument(s) you play · Do you sing? (Yes / No / A little) · Music you enjoy · Experience level (just for fun / some experience / experienced)
+        photo: openmic-music
+      - key: stories
+        title: Postdoc Stories
+        tagline: Every researcher has a story. Yours might inspire someone.
+        body:
+          - Behind every scientific journey are experiences that rarely make it into a research paper. The challenges, unexpected opportunities, difficult decisions, failures, discoveries, and moments that changed your perspective are all part of your story.
+          - You don't need to have a famous publication or an extraordinary achievement to share. Your experience may be exactly what another postdoc, student, or early-career researcher needs to hear.
+          - Share a short story with us. With your permission, we'll record a conversation with you and feature your story on the Postdocs in Boston website and YouTube channel.
+        themesTitle: "Possible story themes:"
+        themes:
+          - "**My Journey to Boston:** How I found my way into research."
+          - "**Beyond the CV:** The experiences that shaped my career."
+          - "**My Biggest Challenge:** A difficult moment and what I learned."
+          - "**Failure Is Part of Science:** An experiment, decision, or experience that taught me something."
+          - "**Things I Wish I Knew Earlier:** Advice for students and new postdocs."
+          - "**Life Beyond the Lab:** The person behind the researcher."
+          - "**A Career Turning Point:** How I discovered a new direction."
+          - "**A Message to My Younger Self:** What I would do differently."
+        button: Share Your Story
+        note: You can submit a short description of your story. Our team will contact you to discuss a possible recording. All recordings and publications will require your approval.
+        fields: Name · Email · Story theme (list above) · Short description of your story · I'm open to a recorded conversation (Yes / Maybe)
+        photo: openmic-stories
+      - key: creative
+        title: Creative Corner
+        tagline: Your creativity deserves a stage, too.
+        body:
+          - Research isn't the only thing we're passionate about. Do you write poetry, enjoy photography, perform stand-up comedy, dance, paint, or have another creative talent?
+          - Creative Corner is a place to share the things you enjoy outside your research. We welcome performances, creative contributions, and ideas from all backgrounds and cultures.
+          - You can share something you've created, participate in a community event, or simply introduce us to a talent you would love to share.
+        button: Share Your Talent
+        note: Tell us what you enjoy doing and how you'd like to participate.
+        fields: Name · Email · Your talent (poetry, photography, comedy, dance, painting, other) · How you'd like to take part (perform at an event / share my work online / suggest an idea) · Tell us more
+        photo: openmic-creative
+    closing:
+      title: Be Part of Open Mic
+      body: You don't have to be a performer to join. Come to listen, support others, meet new people, and enjoy something different from your usual research routine.
+      quote: Your research brings us together. Your stories and creativity make us a community.

@@ -1,0 +1,13 @@
+# development tools
+node_modules/
+.cache/
+
+# Sass build artifacts
+src/css/
+
+# Compiled site
+dist/
+# Accessibility test output
+axe-results/
+axe-report.md
+test-results/

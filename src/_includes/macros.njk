@@ -1,0 +1,216 @@
+{% import "forms.njk" as forms %}
+{#
+	Building blocks shared by every page.
+	Content comes from src/_data/*.yaml; these macros only decide how it looks.
+#}
+
+{# A photo spot from photos.yaml (or a direct {src, alt}). #}
+{% macro photo(key, photos, cls="") %}
+{% set p = key | photo(photos) %}
+{% if p %}
+<div class="ph {{ cls }}">
+	<img src="{{ p.src }}" alt="{{ p.alt }}" loading="lazy" />
+	{% if p.sample %}<span class="tag-photo" aria-hidden="true">Sample photo</span>{% endif %}
+</div>
+{% else %}
+<div class="ph fallback {{ cls }}"></div>
+{% endif %}
+{% endmacro %}
+
+{% macro badge(status) %}
+{% set labels = { SOON: "Coming soon", PROPOSED: "Proposed", CONFIRM: "Awaiting confirmation", READY: "Ready to publish" } %}
+{% if status %}<span class="badge b-{{ status }}">{{ labels[status] }}</span>{% endif %}
+{% endmacro %}
+
+{# A button whose target follows the rules in eleventy.config.js (buttonLink). #}
+{% macro button(label, spec, site, cls="btn-navy") %}
+{% set l = spec | buttonLink(site) %}
+<a class="btn {{ cls }}" href="{{ l.href }}"
+	{% if l.dialog %} data-dialog="{{ l.dialog }}"{% endif %}
+	{% if l.external %} target="_blank" rel="noopener"{% endif %}>{{ label }}</a>
+{% endmacro %}
+
+{% macro eventCards(events, site) %}
+<div class="grid g3">
+	{% for e in events %}
+	<article class="event">
+		<span class="type">{{ e.type }}</span>
+		<div class="date">{{ e.date }}</div>
+		<h3>{{ e.title }}</h3>
+		<div class="place">{{ e.place }}</div>
+		<p class="event-text">{{ e.text | md | safe }}</p>
+		{% if e.rsvp %}<a class="btn btn-ghost btn-sm" href="{{ e.rsvp }}" target="_blank" rel="noopener">RSVP</a>{% endif %}
+		{% if e.sample %}<div class="sample">Sample event</div>{% endif %}
+	</article>
+	{% endfor %}
+</div>
+{% if site.links.google_calendar %}
+<p class="mt"><a class="btn btn-ghost" href="{{ site.links.google_calendar }}" target="_blank" rel="noopener">Add our calendar</a></p>
+{% endif %}
+{% endmacro %}
+
+{% macro peCover(e, photos) %}
+{% set p = e.cover | photo(photos) %}
+<div class="pe-cover{% if p and not p.sample %} has-photo{% endif %}">
+	{% if p and not p.sample %}<img src="{{ p.src }}" alt="" loading="lazy" />{% endif %}
+	<span class="pe-type">{{ e.type }}</span>
+	<div class="pe-date">{{ e.date }}</div>
+	<div class="pe-place">{{ e.place }}</div>
+</div>
+{% endmacro %}
+
+{% macro pastCards(items, photos, limit=0) %}
+<div class="pe-grid">
+	{% for e in items %}{% if not limit or loop.index <= limit %}
+	<a class="pe-card" href="past-event-{{ e.id }}.html">
+		{{ peCover(e, photos) }}
+		<div class="pe-body">
+			<h3>{{ e.title }}</h3>
+			<div class="pe-meta">
+				<span><span aria-hidden="true">👥</span> {{ e.attendance }}</span>
+				{% if e.sponsor %}<span><span aria-hidden="true">🤝</span> Sponsored by {{ e.sponsor }}</span>{% endif %}
+			</div>
+			<p>{{ e.summary }}</p>
+			<span class="view">Read the full story →</span>
+		</div>
+	</a>
+	{% endif %}{% endfor %}
+</div>
+{% endmacro %}
+
+{# The Open Mic block, used on Community and on open-mic.html. #}
+{% macro openMic(s, photos, site, standalone=false) %}
+<section class="sec openmic" id="{{ s.id }}">
+	<div class="wrap">
+		<div class="inner">
+			{% if not standalone %}
+			<div class="eyebrow eyebrow-gold">Lab Notes</div>
+			<h2 class="sec-title">{{ s.title }}{{ badge(s.status) }}</h2>
+			<p class="tagline">{{ s.tagline }}</p>
+			{% endif %}
+			{% for b in s.body %}<p>{{ b | md | safe }}</p>{% endfor %}
+		</div>
+		<div class="om-grid">
+			{% for pt in s.parts %}
+			<div class="om">
+				{{ photo(pt.photo, photos) }}
+				<div class="body">
+					<div class="num">0{{ loop.index }}</div>
+					<h3>{{ pt.title }}</h3>
+					<div class="tl">{{ pt.tagline }}</div>
+					{% for b in pt.body %}<p>{{ b | md | safe }}</p>{% endfor %}
+					{% if pt.themes %}
+					<p><strong class="om-strong">{{ pt.themesTitle }}</strong></p>
+					<ul>{% for t in pt.themes %}<li>{{ t | md | safe }}</li>{% endfor %}</ul>
+					{% endif %}
+					<p class="note">{{ pt.note }}</p>
+					<a class="btn btn-gold" href="#om-{{ pt.key }}" data-dialog="om-{{ pt.key }}">{{ pt.button }}</a>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+		<div class="om-close">
+			<h3>{{ s.closing.title }}</h3>
+			<p>{{ s.closing.body }}</p>
+			<p class="quote">{{ s.closing.quote }}</p>
+		</div>
+	</div>
+</section>
+{% endmacro %}
+
+{% macro pastSection(s, past_events, photos) %}
+{% set c = past_events.closing %}
+<section class="sec" id="{{ s.id }}">
+	<div class="wrap">
+		<div class="inner">
+			<h2>{{ s.title }}{{ badge(s.status) }}</h2>
+			<p class="pe-tagline">{{ past_events.tagline }}</p>
+			{% for b in past_events.body %}<p>{{ b | md | safe }}</p>{% endfor %}
+		</div>
+		{{ pastCards(past_events.items, photos) }}
+		<div class="band mt-lg">
+			<div>
+				<h2>{{ c.title }}</h2>
+				{% for b in c.body %}<p>{{ b | md | safe }}</p>{% endfor %}
+				<p class="band-cta">{{ c.cta }}</p>
+				<p>{{ c.ctaText }}</p>
+			</div>
+			<div class="btns btns-stack">
+				<a class="btn btn-gold" href="#join" data-dialog="join">{{ c.buttons[0] }}</a>
+				<a class="btn btn-light" href="community.html#social-events">{{ c.buttons[1] }}</a>
+				<a class="btn btn-light" href="partner-with-us.html">{{ c.buttons[2] }}</a>
+			</div>
+		</div>
+	</div>
+</section>
+{% endmacro %}
+
+{% macro section(s, d) %}
+{% if s.openmic %}{{ openMic(s, d.photos, d.site) }}
+{% elif s.past %}{{ pastSection(s, d.past_events, d.photos) }}
+{% else %}
+<section class="sec" id="{{ s.id }}">
+	<div class="wrap">
+		<div class="inner">
+			<h2>{{ s.title }}{{ badge(s.status) }}</h2>
+			{% for b in s.body %}<p>{{ b | md | safe }}</p>{% endfor %}
+		</div>
+		{% if s.list and s.timeline %}
+		<ol class="timeline inner">{% for l in s.list %}<li>{{ l | md | safe }}</li>{% endfor %}</ol>
+		{% elif s.list %}
+		<ul class="inner">{% for l in s.list %}<li>{{ l | md | safe }}</li>{% endfor %}</ul>
+		{% endif %}
+		{% for b in s.after %}<p class="inner">{{ b | md | safe }}</p>{% endfor %}
+		{% for bk in s.blocks %}
+		<div class="inner gblock">
+			<h3>{{ bk.h }}</h3>
+			{% for b in bk.body %}<p>{{ b | md | safe }}</p>{% endfor %}
+			{% if bk.list %}<ul>{% for l in bk.list %}<li>{{ l | md | safe }}</li>{% endfor %}</ul>{% endif %}
+			{% for b in bk.after %}<p>{{ b | md | safe }}</p>{% endfor %}
+		</div>
+		{% endfor %}
+		{% if s.events %}<div class="my">{{ eventCards(d.events.events, d.site) }}</div>{% endif %}
+		{% if s.cards %}
+		{% set icons = { "Open Mic": "🎤", "Share Your Story": "✍️", "Research Experiences": "🔬", "Lessons from Failure": "🌱", "Tips and Advice": "💡", "Anonymous Contributions": "🕊️" } %}
+		<div class="lab-cards">
+			{% for k in s.cards %}
+			{% set l = k.link | buttonLink(d.site) %}
+			<a class="lab" href="{{ l.href }}"{% if l.dialog %} data-dialog="{{ l.dialog }}" data-category="{{ k.title }}"{% endif %}>
+				<span class="ico" aria-hidden="true">{{ icons[k.title] or "📝" }}</span>
+				<strong>{{ k.title }}{{ badge(k.status) }}</strong>
+				<span>{{ k.text }}</span>
+			</a>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% if s.table == "rents" %}
+		{% set r = d.rents %}
+		<div class="tbl-wrap" tabindex="0" role="region" aria-label="Rent table (scrolls sideways)">
+			<table class="tbl">
+				<caption class="visually-hidden">Average monthly rents by neighborhood</caption>
+				<thead><tr>{% for h in r.headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+				<tbody>{% for row in r.rows %}<tr>{% for c in row %}{% if loop.first %}<th scope="row">{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+			</table>
+		</div>
+		<p class="src">Source: <a href="{{ r.sourceUrl }}" target="_blank" rel="noopener">{{ r.source }}</a></p>
+		{% endif %}
+		{% if s.team %}
+		<div class="grid g3 mt">
+			{% for m in d.team.members %}
+			<button class="member" type="button" data-dialog="member-{{ loop.index }}">
+				{% if m.photo %}<img class="avatar" src="{{ m.photo }}" alt="" />{% else %}<span class="avatar" aria-hidden="true">{{ m.first | initial }}</span>{% endif %}
+				<h3>{{ m.name }}</h3>
+				<span class="role">{{ m.role }}</span>
+				<span class="pos">{{ m.position }}</span>
+				<span class="view">View profile →</span>
+			</button>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% if s.form == "ask" %}{{ forms.ask(d.site) }}{% endif %}
+		{% if s.form == "partner" %}{{ forms.partner(d.site) }}{% endif %}
+		{% if s.button %}<div class="btns mt">{{ button(s.button.label, s.button.link, d.site) }}</div>{% endif %}
+	</div>
+</section>
+{% endif %}
+{% endmacro %}

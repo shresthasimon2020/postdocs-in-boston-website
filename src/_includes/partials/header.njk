@@ -1,0 +1,30 @@
+{#
+	Main menu. Items come from src/_data/site.yaml -> nav.
+	Drop-downs list a page's sections (section_menu) or fixed links (children).
+#}
+<header class="site-header">
+	<div class="wrap bar">
+		<a class="logo" href="./">
+			<img class="logo-mark" src="images/postdocsinboston_logo.png" alt="" width="40" height="40" />
+			<span>{{ site.name }}</span>
+		</a>
+		<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn">&#9776;</button>
+		<nav class="main" id="mainNav" aria-label="Main">
+			{% for n in site.nav %}
+			{% set here = (page.url == "/" + n.url) %}
+			{% if n.children %}{% for c in n.children %}{% if page.url == "/" + c.url %}{% set here = true %}{% endif %}{% endfor %}{% endif %}
+			<div class="item">
+				<a href="{{ n.url }}"{% if here %} class="active" aria-current="page"{% endif %}>{{ n.label }}{% if n.children %} <span aria-hidden="true">▾</span>{% endif %}</a>
+				<div class="drop">
+					{% if n.children %}
+						{% for c in n.children %}<a href="{{ c.url }}">{{ c.label }}</a>{% endfor %}
+					{% else %}
+						{% for s in pages[n.section_menu] | allSections %}<a href="{{ n.url }}#{{ s.id }}">{{ s.title }}</a>{% endfor %}
+					{% endif %}
+				</div>
+			</div>
+			{% endfor %}
+			<a class="btn btn-gold join-top" href="#join" data-dialog="join">Join us</a>
+		</nav>
+	</div>
+</header>

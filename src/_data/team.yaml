@@ -1,0 +1,97 @@
+# Board members, shown on Our Team. photo: "images/photos/team-<firstname>.jpg" (square, 800x800). Empty = initial.
+# links: empty url shows as "[label]" placeholder until filled in.
+# confirm: notes on what still needs checking (not shown on the site).
+
+members:
+  - first: Tharshika
+    name: Dr. Tharshika Thavayogarajah, MD
+    role: Executive Director and Founder
+    position: Physician-scientist and postdoctoral researcher, Massachusetts General Hospital / Harvard Medical School
+    dept: "[Confirm current department and laboratory]"
+    leads: Vision and direction · Team coordination · Events
+    about: Dr. Tharshika Thavayogarajah is a physician-scientist and postdoctoral researcher at Massachusetts General Hospital and Harvard Medical School. Her research focuses on genomic instability, DNA damage responses, and the development of myeloid malignancies. As Founder and Executive Director of Postdocs in Boston, she guides the organization's vision, brings the board together, and leads community initiatives to create a supportive and connected research community across the city.
+    ask: Building research communities · Cancer research · Organizing events
+    outside: "[Add personal interests or hobbies]"
+    links:
+      - label: LinkedIn
+        url: ""
+      - label: ORCID
+        url: ""
+      - label: Email
+        url: ""
+    confirm: Exact current title, department/lab, LinkedIn, ORCID, email, personal interests
+    photo: ""
+  - first: Yeganeh
+    name: Dr. Yeganeh Farsi
+    role: Director of Operations and Strategy
+    position: Physician-researcher and postdoctoral researcher, Massachusetts Eye and Ear / Harvard Medical School
+    dept: "[Confirm current department and laboratory]"
+    leads: Operations and planning · Organizational strategy · Social media
+    about: Dr. Yeganeh Farsi is a physician-researcher whose work focuses on ophthalmology, including ocular immunology, transplantation, and corneal disease. She holds an MD and an MBA in Healthcare. As Director of Operations and Strategy at Postdocs in Boston, she coordinates the organization's activities, helps turn ideas into practical plans, and contributes to its long-term direction. She also leads our Instagram community and supports communication with researchers across the city.
+    ask: Research and career development · Community building · [Add other interests]
+    outside: "[Add personal interests or hobbies]"
+    links:
+      - label: LinkedIn
+        url: ""
+      - label: ORCID
+        url: ""
+      - label: Email
+        url: ""
+    confirm: Exact current title, department/lab, LinkedIn, ORCID, email, personal interests
+    photo: ""
+  - first: Anju
+    name: Anju Yadav
+    role: Director of Industry and Partnerships
+    position: Research Fellow, Department of Molecular Biology, Massachusetts General Hospital / Harvard Medical School
+    dept: null
+    leads: Biotech and pharmaceutical relationships · Sponsorships · Industry partnerships
+    about: Anju Yadav is a Research Fellow in the Department of Molecular Biology at Massachusetts General Hospital, affiliated with Harvard Medical School. As a molecular biologist, she is driven by curiosity and a passion for understanding the mechanisms that govern biological processes. As Director of Industry and Partnerships at Postdocs in Boston, she builds relationships with industry professionals and partner organizations, helping create opportunities for networking, collaboration, and career exploration for postdoctoral researchers.
+    ask: Industry careers · Biotechnology · Partnership opportunities
+    outside: Anju enjoys spending time with family and friends, watching thriller shows, exploring new restaurants, and going on long drives.
+    links:
+      - label: LinkedIn
+        url: https://www.linkedin.com/in/anju-yadav-22ab6513a/
+      - label: ORCID
+        url: https://orcid.org/0000-0001-7732-8870
+      - label: Email
+        url: ""
+    confirm: Confirm current title and research description; email
+    photo: ""
+  - first: Jitendra
+    name: Jitendra Shrestha, PhD
+    role: Director of Content and Media
+    position: Research Fellow in Medicine, Massachusetts General Hospital / Harvard Medical School
+    dept: "[Confirm current department and laboratory]"
+    leads: Storytelling · Video and YouTube · Website content
+    about: Jitendra Shrestha, PhD, is a Research Fellow in Medicine at Massachusetts General Hospital and Harvard Medical School. His research background spans cancer biology, non-coding RNA, and epigenetic regulation, including work exploring mechanisms of cancer treatment resistance. As Director of Content and Media at Postdocs in Boston, he leads storytelling, video production, and digital communications, helping share the experiences and perspectives of researchers across the city and connect the community beyond the lab.
+    ask: Science communication · Video production · Cancer research and RNA biology
+    outside: "[Add personal interests or hobbies]"
+    links:
+      - label: LinkedIn
+        url: ""
+      - label: Google Scholar
+        url: ""
+      - label: ORCID
+        url: ""
+      - label: YouTube
+        url: ""
+    confirm: Confirm current title and department/lab; Google Scholar and ORCID links; personal interests
+    photo: ""
+  - first: Olivier
+    name: Dr. Olivier Clerc
+    role: Advisor and Director of Outreach
+    position: Research Scientist, Brigham and Women's Hospital / Harvard Medical School
+    dept: "[Confirm current department and laboratory]"
+    leads: Institutional outreach · Network building · Board advisory
+    about: Dr. Olivier Clerc is a physician-scientist and Research Scientist at Brigham and Women's Hospital, with an academic research affiliation at Harvard Medical School. His research focuses on cardiovascular disease, particularly cardiac amyloidosis, using imaging and proteomics to investigate heart disease. As Advisor and Director of Outreach at Postdocs in Boston, he helps build connections with institutions, postdoctoral associations, and research organizations while supporting the board's strategic direction and community engagement.
+    ask: Institutional partnerships · Research networks · Cardiovascular research
+    outside: "[Add personal interests or hobbies]"
+    links:
+      - label: LinkedIn
+        url: ""
+      - label: ORCID
+        url: ""
+      - label: Email
+        url: ""
+    confirm: Confirm current title, department/lab, LinkedIn, ORCID, email, personal interests
+    photo: ""

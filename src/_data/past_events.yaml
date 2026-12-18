@@ -1,0 +1,135 @@
+# Past events. Each item gets a card on Community and Home, and its own page: past-event-<id>.html
+# gallery: add photos with  file: "images/photos/<name>.jpg"  and a caption. Empty file = placeholder box.
+# speakers[].photo: path to a headshot, empty = initial.
+
+tagline: Building connections, sharing experiences, and growing together
+body:
+  - A strong research community grows when people have the chance to meet, exchange ideas and feel connected beyond their own labs.
+  - Our events bring researchers together across institutions, disciplines and career stages, from relaxed social evenings to honest career conversations with industry leaders. Here's what we've done so far.
+items:
+  - id: shakespeare
+    title: Shakespeare Night
+    date: July 30, [year]
+    place: Boston, MA
+    type: Social
+    focus: Community building, social connection and life beyond the lab
+    attendance: More than 18 postdocs
+    summary: More than 18 postdocs braved the summer rain for an evening of Shakespeare, conversation and a well-earned break from the lab.
+    story:
+      - h: An evening beyond the bench
+        body:
+          - Between experiments, manuscripts, grant deadlines and career planning, it's easy for postdoc life to shrink to the lab. We organized Shakespeare Night so postdocs could step away from work, meet colleagues from other research groups and enjoy an evening together.
+          - More than 18 postdocs joined us despite the summer rain. Watching a performance together was a refreshing change of pace, and a reminder that curiosity, creativity, resilience and storytelling aren't limited to science. For many, it was a chance to connect with people who understand postdoc life, with no pressure to talk about research or careers.
+      - h: Why we organized it
+        body:
+          - Community and well-being are an important part of the postdoc experience. Friendships often begin with simple shared experiences, and Shakespeare Night was one of our early steps toward a community where postdocs connect as people, not only as researchers.
+    highlight: Our most successful in-person gathering at the time, and proof of how much postdocs value time to connect outside the lab.
+    gallery:
+      - caption: Shakespeare Night group photo
+        file: ""
+      - caption: Theatre or performance photo
+        file: ""
+      - caption: Candid moments from the evening
+        file: ""
+    cover: past-shakespeare
+  - id: opening-night
+    title: "Opening Night: Career & Networking Series"
+    date: October 23, 2026
+    place: Cambridge, MA
+    type: Career & Networking
+    focus: Career development, industry–academia connections, leadership and professional networking
+    attendance: Sold out [exact number to confirm]
+    sponsor: GENEWIZ, part of Azenta Life Sciences
+    summary: "The launch of our Career & Networking Series: four speakers, a fireside chat, dinner and a sold-out room of postdocs thinking about what comes next."
+    story:
+      - h: Why we started the series
+        body:
+          - "A postdoc is often when researchers start asking what comes next: academia, biotech, pharma, entrepreneurship, scientific leadership or another path entirely. We launched the Career & Networking Series to put postdocs in direct conversation with people who have walked those paths and will talk honestly about the decisions and lessons along the way."
+      - h: The evening
+        body:
+          - "Researchers from across the Boston area joined us for career insights, a fireside chat and networking over dinner. The evening was built for conversation rather than presentations: attendees asked questions, talked with speakers directly and met fellow postdocs facing the same decisions."
+          - "We hoped people would leave with more than a list of career options: new perspectives, more confidence to explore different paths, and connections that last beyond the night."
+    speakersTitle: Featured speakers
+    speakers:
+      - name: Ramani Varanasi
+        title: CEO, LIBRIS Innovations; Board Director, Volari Therapeutics
+        message: Be bold, step beyond your comfort zone and create your own path, even when it doesn't follow a traditional career trajectory.
+        photo: ""
+      - name: Nikolaos Tsopoulidis
+        title: Entrepreneur in Residence – Senior Principal Scientist, Sanofi
+        message: "Treat failure as part of growth: learn from setbacks, stay persistent and approach new opportunities with confidence and courage."
+        photo: ""
+      - name: Kirti Sharma
+        title: Executive Director & Head of Proteomics, Kymera Therapeutics
+        message: Be brave, take your place in the room and value your own perspective, while creating opportunities for others to grow.
+        photo: ""
+      - name: Elizabeth Louie
+        title: Scientific Development Manager, GENEWIZ, Azenta Life Sciences
+        message: Stay open to opportunities, especially the ones that feel unfamiliar or intimidating at first. Saying yes can shape a rewarding career.
+        photo: ""
+    after:
+      - h: Thank you to our sponsor
+        body:
+          - We sincerely thank **GENEWIZ, part of Azenta Life Sciences**, for sponsoring our first Career & Networking event. Their support brought the evening to life and helped connect Boston's academic research community with the life sciences industry.
+      - h: A milestone for Postdocs in Boston
+        body:
+          - What began as an idea to bring postdocs together had grown, after three earlier social gatherings, into our first sold-out professional event. Thank you to our speakers, sponsor, attendees and organizing team for making it possible.
+    gallery:
+      - caption: Opening Night event banner
+        file: ""
+      - caption: Group photo with speakers and organizers
+        file: ""
+      - caption: Individual speaker photos
+        file: ""
+      - caption: Fireside chat
+        file: ""
+      - caption: Networking and dinner
+        file: ""
+      - caption: "Sponsor logo: GENEWIZ | Azenta Life Sciences"
+        file: ""
+    cover: past-opening-night
+  - id: early-gatherings
+    title: Our first community gatherings
+    date: Our first six months
+    place: Greater Boston
+    type: Social
+    focus: Friendships, belonging and connections across institutions
+    attendance: "[To confirm]"
+    summary: Three relaxed social gatherings that turned the idea of Postdocs in Boston into a real community.
+    story:
+      - h: Where it started
+        body:
+          - Before launching the Career & Networking Series, we held three social gatherings in a relaxed, welcoming setting. They gave researchers the chance to meet colleagues outside their own labs, share experiences and start building connections across Boston's research institutions.
+          - Each gathering helped turn the idea of Postdocs in Boston into a real community, shaped by the people who come, the conversations they share and the relationships they build.
+      - h: Why these gatherings matter
+        body:
+          - A supportive community doesn't appear overnight. It grows through repeated chances to meet, listen, exchange experiences and build trust. These gatherings laid the foundation for everything we're building now.
+    gallery:
+      - caption: Community gathering 1
+        file: ""
+      - caption: Community gathering 2
+        file: ""
+      - caption: Community gathering 3
+        file: ""
+    note: Event names, dates, locations and attendance will be added once confirmed.
+    cover: past-early-gatherings
+closing:
+  title: More than events
+  body:
+    - Every gathering is a chance to make a new connection, hear a different perspective, or find someone who understands the postdoc journey. From our first social evenings to the launch of our Career & Networking Series, we're building a place where postdocs connect across disciplines, explore new opportunities, support one another and enjoy life beyond the lab.
+    - We look forward to welcoming more researchers, speakers, partners and organizations as our community grows.
+  cta: Want to be part of our next event?
+  ctaText: Join our community to hear about upcoming social gatherings, career conversations, research collaborations and professional development opportunities.
+  buttons:
+    - Join Our Community
+    - Explore Upcoming Events
+    - Partner With Us
+editorial:
+  - - Shakespeare Night
+    - Add the year. Confirm whether it was one of the three early gatherings; if so, the early-gatherings card should say "two other gatherings".
+  - - Opening Night
+    - Exact attendance. Each speaker approves the name, title and one-line summary of their message. GENEWIZ / Azenta approves the thank-you text and logo use.
+  - - Early gatherings
+    - Names, dates, locations and attendance for each gathering.
+  - - All photos
+    - Use only real event photos, with permission from the people shown (see our Community Guidelines).

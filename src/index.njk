@@ -1,0 +1,114 @@
+---
+layout: layouts/base.njk
+title: ""
+permalink: /index.html
+---
+{% import "macros.njk" as m %}
+{% set h = home %}
+{% set d = { site: site, photos: photos, events: events, past_events: past_events, rents: rents, team: team } %}
+
+<section class="banner home-banner">
+	{{ m.photo(h.welcome.photo, photos) }}
+	<div class="wrap">
+		<div class="eyebrow eyebrow-gold">Welcome</div>
+		<h1>{{ h.welcome.title }}</h1>
+		<p class="lead">{{ h.welcome.text }}</p>
+		<div class="btns">
+			<a class="btn btn-gold" href="#join" data-dialog="join">{{ h.welcome.buttons[0] }}</a>
+			<a class="btn btn-light" href="community.html#social-events">{{ h.welcome.buttons[1] }}</a>
+		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap split">
+		<div>
+			<div class="eyebrow">Who we are</div>
+			<h2>{{ h.why.title }}{{ m.badge(h.why.status) }}</h2>
+			<p>{{ h.why.text }}</p>
+			<div class="btns"><a class="btn btn-navy" href="our-team.html">Meet our team</a></div>
+		</div>
+		{{ m.photo(h.why.photo, photos) }}
+	</div>
+</section>
+
+<section class="section section-white">
+	<div class="wrap">
+		<div class="eyebrow">Explore</div>
+		<h2>Find your place in the community</h2>
+		<div class="grid g4 mt">
+			{% for x in h.highlights %}
+			<a class="card" href="{{ x.page }}">
+				{{ m.photo(x.photo, photos) }}
+				<div class="body"><h3>{{ x.title }}</h3><p>{{ x.text }}</p><span class="more">Explore →</span></div>
+			</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap">
+		<div class="head-row">
+			<div><div class="eyebrow">Featured events</div><h2>What's coming up</h2></div>
+			<a class="btn btn-ghost" href="community.html#social-events">See all events</a>
+		</div>
+		<div class="mt">{{ m.eventCards(events.events, site) }}</div>
+	</div>
+</section>
+
+<section class="section section-white">
+	<div class="wrap">
+		<div class="head-row">
+			<div><div class="eyebrow">Past events</div><h2>What we've done so far</h2></div>
+			<a class="btn btn-ghost" href="community.html#past-events">See past events</a>
+		</div>
+		{{ m.pastCards(past_events.items, photos) }}
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap grid g2">
+		<a class="card" href="research.html">
+			{{ m.photo("home-card-research", photos) }}
+			<div class="body"><div class="eyebrow">Research collaboration</div><h3>Find the expertise you're missing</h3><p>Short research talks, interdisciplinary projects and mentoring across institutions.</p><span class="more">Collaborate →</span></div>
+		</a>
+		<a class="card" href="careers.html">
+			{{ m.photo("home-card-careers", photos) }}
+			<div class="body"><div class="eyebrow">Careers &amp; entrepreneurship</div><h3>See where a postdoc can lead</h3><p>Academic and industry paths, leadership, startups and translational research.</p><span class="more">Explore careers →</span></div>
+		</a>
+	</div>
+</section>
+
+<section class="section section-white">
+	<div class="wrap">
+		<div class="band">
+			<div>
+				<div class="eyebrow eyebrow-gold">Coming to Boston?</div>
+				<h2>Moving here for a postdoc?</h2>
+				<p>Neighborhoods, living costs, your first 90 days, and a place to ask other postdocs your questions.</p>
+			</div>
+			<div class="btns btns-end">
+				<a class="btn btn-gold" href="coming-to-boston.html">Read the guide</a>
+				<a class="btn btn-light" href="coming-to-boston.html#ask">Ask a Postdoc</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section section-white pt-0">
+	<div class="wrap">
+		<div class="band gold">
+			<div>
+				<div class="eyebrow">{{ h.join.title }}</div>
+				<h2>Come for an evening. Stay for the community.</h2>
+				<p>{{ h.join.text }}</p>
+			</div>
+			<div class="btns btns-end">
+				<a class="btn btn-navy" href="#join" data-dialog="join">{{ h.join.buttons[0] }}</a>
+				<a class="btn btn-ghost" href="our-team.html#join-team">{{ h.join.buttons[1] }}</a>
+			</div>
+		</div>
+		<p class="center mt">Are you an institution, company or founder? <a href="partner-with-us.html">Partner with us →</a></p>
+	</div>
+</section>

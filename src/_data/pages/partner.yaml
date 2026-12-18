@@ -1,0 +1,118 @@
+# Content for the "Partner with Us" page (partner-with-us.html).
+# Each section becomes a block on the page and a chip in the sub-menu.
+# **text** = bold. status: READY | SOON | PROPOSED | CONFIRM (shown only with "Show draft status").
+# button.link: "join" (join form), "#section-id", "form:lab-notes", a page like "open-mic.html",
+#              or "links.<name>" (a link from site.yaml; if empty the button says "coming soon").
+
+title: Partner with Us
+slug: partner-with-us
+eyebrow: About
+photo: banner-partner
+intro: Postdocs are tomorrow's scientific leaders. Partners help us bring them together and support their growth.
+sections:
+  - id: approach
+    title: Our approach
+    status: READY
+    body:
+      - Everything we do starts with postdocs. Our partners help us bring researchers together, and in return they meet Boston's postdocs in settings built for real conversation, not a sales pitch.
+      - "We stay independent: postdocs set our agenda, we never share members' contact details, and sponsored content is always clearly labelled."
+  - id: institutions
+    title: Institutions and postdoctoral associations
+    status: READY
+    body:
+      - We complement the work of postdoctoral offices and associations; we don't replace them. Our focus is connections that cross institutional boundaries. Institutions and associations can co-host events, offer a venue, share our events with their postdocs, or point incoming researchers to our Coming to Boston guide.
+      - "[Name of the Boston Postdoctoral Association: add only after they confirm.]"
+  - id: companies
+    title: Companies and sponsors
+    status: READY
+    body:
+      - Postdocs are future scientific leaders, innovators, collaborators and colleagues. Sponsoring our events is a way to support the research community and meet researchers from across Boston in a relaxed, science-focused setting.
+      - We welcome support for refreshments, venues, events and our wider community work. Companies can also send scientists to join our events and talk about their research and careers in industry.
+    button:
+      label: Become a sponsor
+      link: "#contact"
+  - id: sponsorship-guidelines
+    title: Sponsorship Guidelines
+    status: READY
+    body:
+      - We welcome companies, organizations, and foundations that want to support the Boston postdoctoral community.
+      - Sponsorship helps us organize events, provide educational opportunities, and create meaningful experiences for researchers.
+    blocks:
+      - h: What sponsors receive
+        body:
+          - "Depending on the sponsorship arrangement, benefits may include:"
+        list:
+          - Recognition on our website and social media.
+          - Acknowledgment at sponsored events.
+          - Logo placement on relevant event materials.
+          - Opportunities to participate in career panels, educational sessions, and networking events.
+          - Opportunities to introduce relevant products, services, and career opportunities through approved activities.
+      - h: Our commitment to members
+        body:
+          - Our community members' privacy and trust come first.
+        list:
+          - We never sell or provide private member contact lists to sponsors.
+          - Sponsors do not receive individual member profiles, career interests, research information, or private event registration details.
+          - We do not provide access to private community discussions or member-level insights.
+          - Sponsors may receive general, non-identifying event information, such as overall attendance and summarized feedback.
+          - Members choose whether to interact with sponsors or share their contact information.
+        after:
+          - All sponsored content and activities will be clearly identified. Sponsors do not control our community activities or editorial decisions, and sponsorship does not imply endorsement of their products or services.
+          - We offer sponsors meaningful opportunities to support and engage with researchers while protecting the privacy and independence of our community.
+  - id: startups-partner
+    title: Startups and founders
+    status: PROPOSED
+    body:
+      - Early-stage companies need people with deep, specific skills, and many postdocs are curious about startup life. Join an event as a guest to talk about your science and what building a company is really like. It's a chance to find collaborators, advisors and future colleagues, and to mentor researchers exploring entrepreneurship.
+  - id: students
+    title: Students, technicians and outreach groups
+    status: PROPOSED
+    body:
+      - Postdocs can help undergraduates, research technicians and early-career researchers see what research careers are really like. We're planning group Q&A sessions and career discussions with panels of postdocs. Organizations running outreach or student programs that would like postdoc volunteers are welcome to get in touch.
+  - id: support
+    title: Support our work
+    status: READY
+    body:
+      - We're a young, volunteer-run organization and we keep costs low. Support from individuals and foundations helps us hold more events, welcome more newcomers and start our mentoring program. Our nonprofit registration is in progress. Get in touch and we'll explain how you can support us at this stage.
+    button:
+      label: Talk to Us About Supporting Our Work
+      link: "#contact"
+  - id: partnership-guidelines
+    title: Partnership Guidelines
+    status: READY
+    body:
+      - We believe strong partnerships help create more opportunities for postdoctoral researchers.
+      - We welcome collaboration with universities, research institutions, postdoctoral associations, biotechnology and pharmaceutical companies, startups, foundations, and community organizations.
+    blocks:
+      - h: Ways to collaborate
+        body:
+          - "Partners can work with us to:"
+        list:
+          - "**Co-host events:** Organize scientific, social, networking, and professional development activities."
+          - "**Share expertise:** Participate in career discussions, workshops, research talks, and mentorship activities."
+          - "**Support researchers:** Provide venues, educational resources, event support, and community opportunities."
+          - "**Build connections:** Introduce researchers to industry professionals, entrepreneurs, institutions, and other research communities."
+          - "**Support outreach:** Participate in activities for students, technicians, and early-career researchers."
+      - h: Our partnership principles
+        list:
+          - Our community and members' interests come first.
+          - We maintain our organizational independence and make our own programming decisions.
+          - Partnerships should provide meaningful value to researchers.
+          - We respect member privacy and never share personal contact information without permission.
+          - We communicate partnerships and sponsored activities transparently.
+          - We welcome long-term relationships built on mutual respect and shared goals.
+        after:
+          - Every proposed partnership is reviewed by our team to ensure it aligns with our mission and community values.
+      - h: Interested in working with us?
+        body:
+          - We would love to hear your ideas.
+          - "Email: [Insert partnerships email]"
+    button:
+      label: Become a Partner
+      link: "#contact"
+  - id: contact
+    title: Contact our partnerships team
+    status: READY
+    form: partner
+    body:
+      - Tell us a little about your organization and what you have in mind, and someone from our team will get back to you. Email [Insert partnerships email] or use the form below.

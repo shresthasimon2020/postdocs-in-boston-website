@@ -1,0 +1,10 @@
+# Social links in the footer. short = the 2-letter label in the round button.
+- name: LinkedIn
+  short: in
+  url: https://www.linkedin.com/company/postdoc-in-boston/
+- name: Instagram
+  short: IG
+  url: https://www.instagram.com/postdocs_in_boston/
+# - name: YouTube
+#   short: YT
+#   url: ""

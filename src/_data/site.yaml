@@ -1,0 +1,73 @@
+# Site-wide settings: name, menu, contact details and links.
+# Edit here once and every page updates.
+#
+# Links left empty ("") are safe: their buttons say "coming soon" instead of
+# pointing nowhere. Fill them in when the forms or pages are ready.
+
+name: "Postdocs in Boston"
+tagline: "Boston's postdoc community, beyond the lab."
+description: "A volunteer community run by postdocs, connecting researchers across Boston's universities, hospitals, institutes and companies."
+scope: "Postdocs in Boston is a volunteer-run community. We don't provide legal, immigration, medical or financial advice."
+
+# Show the "Show draft status" switch (bottom right) so the team can see
+# which sections are Ready / Coming soon / Proposed / Awaiting confirmation.
+# Set to false before the public launch.
+review_mode: true
+
+# Order of the content pages (ids match the files in _data/pages/).
+page_order: [community, research, careers, boston, team, partner]
+
+# Main menu. Items with `section_menu: <page id>` get a drop-down listing that
+# page's sections. Items with `children` get a drop-down of those links.
+nav:
+  - label: "Community"
+    url: "community.html"
+    section_menu: community
+  - label: "Research"
+    url: "research.html"
+    section_menu: research
+  - label: "Careers & Innovation"
+    url: "careers.html"
+    section_menu: careers
+  - label: "Coming to Boston"
+    url: "coming-to-boston.html"
+    section_menu: boston
+  - label: "About"
+    url: "our-team.html"
+    children:
+      - { label: "Our Team", url: "our-team.html" }
+      - { label: "Partner with Us", url: "partner-with-us.html" }
+      - { label: "Open Mic", url: "open-mic.html" }
+
+# Contact addresses. TO CONFIRM before launch.
+email:
+  general: ""        # e.g. hello@postdocsinboston.org
+  partnerships: ""   # e.g. partnerships@postdocsinboston.org
+
+# External links for buttons. Empty = the button opens a "coming soon" note.
+links:
+  google_calendar: ""         # public Google Calendar link
+  whatsapp: ""                # WhatsApp community invite link
+  youtube: ""                 # YouTube channel (Postdoc Stories)
+  peer_support_form: ""       # "Tell me when it starts" (peer groups)
+  offer_talk_form: ""         # offer a short research talk
+  research_idea_form: ""      # share a research idea
+  mentorship_form: ""         # mentor / mentee sign-up
+  career_conversation_form: "" # join a career conversation
+  innovation_list_form: ""    # innovation mailing list
+  arrival_buddy_form: ""      # request an arrival buddy
+  privacy_policy: ""
+
+# Forms (Join, Ask a Postdoc, Partnerships, Lab Notes, Open Mic).
+# The site is static, so messages go through a form service.
+# Recommended: Web3Forms (free up to 250 messages/month).
+#   1. Get a free access key at https://web3forms.com using the team inbox.
+#   2. Paste it below. Until then, forms show "not connected yet" when sent.
+forms:
+  action: "https://api.web3forms.com/submit"
+  access_key: ""   # TO CONFIRM
+
+# Credits shown in the footer.
+credits:
+  - { name: "Matt Chourrout", url: "https://github.com/chourroutm" }
+  - { name: "Jitendra Shrestha", url: "https://github.com/shresthasimon2020" }

@@ -1,0 +1,27 @@
+# Upcoming events, shown on Home and Community.
+# rsvp: link to the RSVP page (Eventbrite, Luma, Google Form...). Empty = button hidden.
+# sample: true shows a small "Sample event" note. Remove it for real events.
+# When an event is over, delete it here and add a recap to past_events.yaml.
+
+events:
+  - date: "[Date]"
+    title: "Postdoc Social: [Neighborhood]"
+    place: "[Venue], Boston"
+    type: Social
+    text: A relaxed evening to meet postdocs from across the city. Come on your own; you won't stay on your own for long.
+    rsvp: ""
+    sample: true
+  - date: "[Date]"
+    title: Research Exchange Night
+    place: "[Venue], Cambridge"
+    type: Research
+    text: Short talks from postdocs in different fields, then open conversation.
+    rsvp: ""
+    sample: true
+  - date: "[Date]"
+    title: "Career Conversation: Moving to Industry"
+    place: "[Venue], Boston"
+    type: Career
+    text: An honest conversation with scientists who made the move from academia.
+    rsvp: ""
+    sample: true

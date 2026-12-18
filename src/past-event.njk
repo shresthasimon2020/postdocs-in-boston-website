@@ -1,0 +1,64 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: past_events.items
+  size: 1
+  alias: e
+permalink: "/past-event-{{ e.id }}.html"
+eleventyComputed:
+  title: "{{ e.title }}"
+  description: "{{ e.summary }}"
+---
+{# One page per past event. Text and photos: src/_data/past_events.yaml #}
+{% import "macros.njk" as m %}
+
+<section class="section">
+	<div class="wrap narrow">
+		<p><a href="community.html#past-events">← All past events</a></p>
+		{{ m.peCover(e, photos) }}
+		<h1 class="pe-title">{{ e.title }}</h1>
+		<p class="lead-dark">{{ e.summary }}</p>
+		<dl class="facts">
+			<dt>Date</dt><dd>{{ e.date }}</dd>
+			<dt>Location</dt><dd>{{ e.place }}</dd>
+			<dt>Event focus</dt><dd>{{ e.focus }}</dd>
+			<dt>Attendance</dt><dd>{{ e.attendance }}</dd>
+			{% if e.sponsor %}<dt>Sponsor</dt><dd>{{ e.sponsor }}</dd>{% endif %}
+		</dl>
+
+		{% for b in e.story %}<h2 class="h3">{{ b.h }}</h2>{% for t in b.body %}<p>{{ t | md | safe }}</p>{% endfor %}{% endfor %}
+
+		{% if e.speakers %}
+		<h2 class="h3">{{ e.speakersTitle }}</h2>
+		<div class="pe-speakers">
+			{% for p in e.speakers %}
+			<div class="pe-sp">
+				{% if p.photo %}<img class="avatar avatar-sm" src="{{ p.photo }}" alt="" />{% else %}<span class="avatar avatar-sm" aria-hidden="true">{{ p.name | initial }}</span>{% endif %}
+				<div><strong>{{ p.name }}</strong><div class="pe-sptitle">{{ p.title }}</div><p>{{ p.message }}</p></div>
+			</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+
+		{% for b in e.after %}<h2 class="h3">{{ b.h }}</h2>{% for t in b.body %}<p>{{ t | md | safe }}</p>{% endfor %}{% endfor %}
+
+		{% if e.highlight %}<div class="pe-hl"><strong>What made it special:</strong> {{ e.highlight }}</div>{% endif %}
+
+		<h2 class="h3">Photo gallery</h2>
+		<div class="pe-gallery">
+			{% for g in e.gallery %}
+			{% if g.file %}
+			<figure class="pe-photo"><img src="{{ g.file }}" alt="{{ g.alt or g.caption }}" loading="lazy" />{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+			{% else %}
+			<div class="pe-ph"><span aria-hidden="true">📷</span><span>[Insert: {{ g.caption }}]</span></div>
+			{% endif %}
+			{% endfor %}
+		</div>
+		{% if e.note %}<p class="note">{{ e.note }}</p>{% endif %}
+
+		<div class="btns mt">
+			<a class="btn btn-navy" href="#join" data-dialog="join">Join Our Community</a>
+			<a class="btn btn-ghost" href="community.html#past-events">Back to events</a>
+		</div>
+	</div>
+</section>
