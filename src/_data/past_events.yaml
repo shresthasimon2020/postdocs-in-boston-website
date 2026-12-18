@@ -8,6 +8,7 @@
 #   story / after: list of { h: heading, body: [paragraphs] }   (**text** = bold)
 #   speakers: list of { name, title, message, photo }
 #   highlight, gallery: list of { caption, file }, note
+#   flyer (optional): path to the event flyer, shown under the facts box
 # TO CONFIRM items are marked in [square brackets].
 
 - id: shakespeare
@@ -20,8 +21,8 @@
   attendance: More than 18 postdocs
   sponsor: ''
   summary: More than 18 postdocs braved the summer rain for an evening of Shakespeare, conversation and a well-earned break from the lab.
-  photo: ''
-  photo_alt: ''
+  photo: images/events/shakespeare/cover.jpg
+  photo_alt: Postdocs on the lawn at Boston Common before Shakespeare Night
   story:
     - h: An evening beyond the bench
       body:
@@ -33,11 +34,11 @@
   highlight: Our most successful in-person gathering at the time, and proof of how much postdocs value time to connect outside the lab.
   gallery:
     - caption: Shakespeare Night group photo
-      file: ''
-    - caption: Theatre or performance photo
-      file: ''
+      file: images/events/shakespeare/group.jpg
+    - caption: The stage on Boston Common
+      file: images/events/shakespeare/stage.jpg
     - caption: Candid moments from the evening
-      file: ''
+      file: images/events/shakespeare/picnic.jpg
 - id: opening-night
   title: 'Opening Night: Career & Networking Series'
   date: '2026-10-23'
@@ -86,14 +87,65 @@
   gallery:
     - caption: Opening Night welcome slide
       file: images/events/opening-night/on-banner.jpg
-    - caption: Group photo of the organizing team
-      file: ''
+    - caption: Speakers and the organizing team
+      file: images/events/opening-night/on-group.jpg
     - caption: Fireside chat
       file: images/events/opening-night/on-fireside.jpg
     - caption: Networking and dinner
       file: images/events/opening-night/on-networking.jpg
     - caption: 'Sponsor logo: GENEWIZ | Azenta Life Sciences'
       file: ''
+- id: potluck-picnic
+  title: Potluck Picnic on Boston Common
+  date: '2026-09-11'
+  date_label: ''
+  place: Parkman Bandstand, Boston Common
+  type: Social
+  focus: Community building, food and friendship at the end of summer
+  attendance: '[To confirm]'
+  sponsor: ''
+  summary: 'Connect. Share. Relax. An evening potluck on Boston Common to enjoy the last bits of summer with fellow postdocs.'
+  photo: images/events/potluck-picnic/cover.jpg
+  photo_alt: Two postdocs with a pizza box at the Parkman Bandstand on Boston Common
+  flyer: images/events/potluck-picnic/flyer.jpg
+  story:
+    - h: Connect. Share. Relax.
+      body:
+        - 'We invited postdocs to step away from the lab for a relaxed evening potluck picnic at Boston Common: enjoy the last bits of summer, meet fellow postdocs and grow their network in a beautiful setting.'
+        - We met at 6:15 PM at the **Parkman Bandstand** and found a nice spot together for the picnic.
+    - h: Everyone brought something
+      body:
+        - 'Everyone was asked to bring a dish, snack, dessert or drink to share, homemade or store-bought. Friends, colleagues, partners and lab mates were all welcome. Good food, good conversations, great company.'
+  gallery:
+    - caption: Fresh watermelon
+      file: images/events/potluck-picnic/watermelon.jpg
+    - caption: Homemade pasta
+      file: images/events/potluck-picnic/pasta.jpg
+    - caption: A homemade quiche
+      file: images/events/potluck-picnic/quiche.jpg
+    - caption: Grilled dishes to share
+      file: images/events/potluck-picnic/grill.jpg
+- id: tall-ship
+  title: An evening aboard the tall ship Esmeralda
+  date: '2026-07-15'
+  date_label: July 2026 [exact date to confirm]
+  place: Boston Harbor
+  type: Social
+  focus: Community building and exploring Boston together
+  attendance: '[To confirm]'
+  sponsor: ''
+  summary: Postdocs explored the tall ship Esmeralda in Boston Harbor on a summer evening. [Event details to confirm]
+  photo: images/events/tall-ship/cover.jpg
+  photo_alt: A group of postdocs on the deck of the tall ship Esmeralda at night
+  story:
+    - h: A summer evening in the harbor
+      body:
+        - A group of postdocs spent a summer evening aboard the tall ship Esmeralda in Boston Harbor, exploring the deck under the lights of the rigging. [More details to confirm]
+  gallery:
+    - caption: The masts lit up at night
+      file: images/events/tall-ship/masts.jpg
+    - caption: The Esmeralda
+      file: images/events/tall-ship/esmeralda.jpg
 - id: early-gatherings
   title: Our first community gatherings
   date: ''

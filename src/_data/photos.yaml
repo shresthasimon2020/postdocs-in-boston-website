@@ -39,34 +39,34 @@ home-card-careers:
   size: 1200 x 800 px (3:2)
   suggest: Fireside chat or speaker panel
 home-card-boston:
-  file: ""
+  file: "images/photos/boston-harbor-sunset.jpg"
   placeholder: https://images.unsplash.com/photo-1787334497841-8d27ecae7902?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/boston-skyline-above-boston-common-park-8sCtnULy3aE
-  alt: Boston skyline above Boston Common
+  alt: Tall ships in Boston Harbor at sunset
   used_on: Home, 'Coming to Boston' card
   size: 1200 x 800 px (3:2)
   suggest: Boston Common, Charles River, a Boston street
 home-card-openmic:
-  file: ""
+  file: "images/photos/openmic-card.jpg"
   placeholder: https://images.unsplash.com/photo-1767376133639-d76d3189a1f7?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/young-man-playing-acoustic-guitar-on-stage-unViIz3vgwo
-  alt: A musician playing acoustic guitar on a small stage
+  alt: A postdoc singing on stage at an open mic night
   used_on: Home, 'Open Mic' card
   size: 1200 x 800 px (3:2)
   suggest: Someone performing at one of our Open Mic or Lab Notes nights
 openmic-music:
-  file: ""
+  file: "images/photos/openmic-music.jpg"
   placeholder: https://images.unsplash.com/photo-1767376133639-d76d3189a1f7?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/young-man-playing-acoustic-guitar-on-stage-unViIz3vgwo
-  alt: A musician playing acoustic guitar on a small stage
+  alt: A singer performing on a stage with guitars and drums
   used_on: Open Mic, 'Music' card
   size: 1200 x 800 px (3:2)
   suggest: Someone singing or playing an instrument
 openmic-stories:
-  file: ""
+  file: "images/photos/openmic-stories.jpg"
   placeholder: https://images.unsplash.com/photo-1764664035163-f8f29058e557?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/podcast-recording-setup-with-camera-microphones-and-tablet-P6PQexFn7gI
-  alt: A podcast recording setup with camera and microphones
+  alt: Two postdocs with microphones on stage
   used_on: Open Mic, 'Postdoc Stories' card
   size: 1200 x 800 px (3:2)
   suggest: A recording set-up or someone telling a story
@@ -78,3 +78,11 @@ openmic-creative:
   used_on: Open Mic, 'Creative Corner' card
   size: 1200 x 800 px (3:2)
   suggest: Art, photography or a performance
+boston-welcome:
+  file: "images/photos/boston-welcome.jpg"
+  placeholder: ""
+  placeholder_credit: ""
+  alt: Boston Harbor at dusk with a tall ship at the pier
+  used_on: Coming to Boston, 'Welcome to Boston'
+  size: 1600 x 1200 px, landscape
+  suggest: A Boston view

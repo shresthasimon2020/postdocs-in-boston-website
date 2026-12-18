@@ -43,6 +43,7 @@ eleventyComputed:
 					{% if e.attendance %}<p class="heading">Attendance</p><p class="mb-3">{{ e.attendance }}</p>{% endif %}
 					{% if e.sponsor %}<p class="heading">Sponsor</p><p>{{ e.sponsor }}</p>{% endif %}
 				</div>
+				{% if e.flyer %}<figure class="event-flyer"><img src="{{ e.flyer }}" alt="Event flyer for {{ e.title }}" loading="lazy" /><figcaption class="is-size-7 mt-1">The event flyer</figcaption></figure>{% endif %}
 			</div>
 		</div>
 	</div>
@@ -84,6 +85,7 @@ eleventyComputed:
 		{% endif %}
 		{% if e.highlight %}<div class="notification is-warning is-light"><strong>What made it special:</strong> {{ e.highlight }}</div>{% endif %}
 
+		{% if e.gallery and e.gallery.length %}
 		<h2 class="title is-3 mt-5">Photo gallery</h2>
 		<div class="columns is-multiline">
 			{% for g in e.gallery %}
@@ -97,6 +99,7 @@ eleventyComputed:
 			</div>
 			{% endfor %}
 		</div>
+		{% endif %}
 		{% if e.note %}<p class="is-size-7 mt-3">{{ e.note }}</p>{% endif %}
 
 		<div class="buttons mt-5">
