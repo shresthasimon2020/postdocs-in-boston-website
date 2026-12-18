@@ -35,7 +35,7 @@ layout: "layouts/base.njk"
 
 <!-- ============ TAB BAR (edit in site.yaml -> home_tabs) ============ -->
 <nav class="home-tabs" aria-label="Explore the site">
-	<div class="container">
+	<div>
 		<ul class="home-tabs__list">
 			{% for t in site.home_tabs %}
 			<li>
@@ -52,18 +52,19 @@ layout: "layouts/base.njk"
 	</div>
 </nav>
 
-<!-- ============ PROOF STRIP (numbers come from site.yaml -> stats; empty = hidden) ============ -->
-<section class="section proof-strip py-5">
+<!-- ============ GOLDEN NAVY BANNER (static; numbers come from site.yaml -> stats; empty = hidden) ============ -->
+<section class="gold-banner" aria-label="Postdocs in Boston at a glance">
 	<div class="container">
-		<div class="level is-mobile is-flex-wrap-wrap">
-			{% for stat in site.stats %}{% if stat.value %}
-			<div class="level-item has-text-centered">
-				<div>
-					<p class="title is-2">{{ stat.value }}</p>
-					<p class="heading">{{ stat.label }}</p>
+		<div class="gold-banner__inner">
+			<p class="gold-banner__line">One city. Dozens of institutions. <span>One postdoc community.</span></p>
+			<div class="gold-banner__stats">
+				{% for stat in site.stats %}{% if stat.value %}
+				<div class="gold-banner__stat">
+					<span class="gold-banner__value">{{ stat.value }}</span>
+					<span class="gold-banner__label">{{ stat.label }}</span>
 				</div>
+				{% endif %}{% endfor %}
 			</div>
-			{% endif %}{% endfor %}
 		</div>
 	</div>
 </section>
