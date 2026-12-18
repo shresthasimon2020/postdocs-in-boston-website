@@ -181,6 +181,6 @@ stats:
 #   (postdocinboston@gmail.com).
 contact_form:
   action: "https://api.web3forms.com/submit"
-  access_key: ""   # TO CONFIRM
+  access_key: "9d5479cc-a40c-4de0-befe-9046e7b38be3"   # Web3Forms key for postdocinboston@gmail.com (public by design)
   subject: "New message from the Postdocs in Boston website"
   from_name: "Postdocs in Boston website"
