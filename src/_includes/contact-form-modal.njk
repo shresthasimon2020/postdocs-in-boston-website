@@ -1,62 +1,96 @@
-<!-- Begin Contact Modal -->
+<!-- Begin Contact Modal: every message goes to the team inbox through Web3Forms (site.yaml -> contact_form) -->
 <div id="contact-form-modal" class="modal">
 	<div class="modal-background"></div>
-	<div class="modal-card">
+	<div class="modal-card contact-card">
 		<header class="modal-card-head">
-			<h2 class="modal-card-title">Contact Us</h2>
+			<h2 class="modal-card-title">Contact us</h2>
 			<button class="delete" aria-label="close"></button>
 		</header>
-		<form action="{{ site.contact_form.action }}" method="POST">
+		<form action="{{ site.contact_form.action }}" method="POST" class="contact-form">
 		<input type="hidden" name="access_key" value="{{ site.contact_form.access_key }}" />
-		<input type="hidden" name="subject" value="{{ site.contact_form.subject }}" />
+		<input type="hidden" name="from_name" value="{{ site.contact_form.from_name }}" />
 		<input type="checkbox" name="botcheck" class="is-hidden" tabindex="-1" autocomplete="off" />
-		<section class="modal-card-body">
-			<p class="mb-4">Tell us how you'd like to work together, or ask us anything. We reply within five business days.</p>
-			<div class="field">
-				<label class="label" for="contact-name">Name</label>
-				<div class="control has-icons-left">
-					<input id="contact-name" class="input" type="text" placeholder="Your name" name="name" autocomplete="name" required />
-					<span class="icon is-small is-left" aria-hidden="true"><i class="fas fa-user"></i></span>
+		<section class="modal-card-body" tabindex="0">
+			<p class="mb-4">Questions, ideas, partnerships or anything else: tell us a little about yourself and we'll get back to you within five business days.</p>
+			<div class="columns is-variable is-3 mb-0">
+				<div class="column">
+					<div class="field">
+						<label class="label" for="contact-first">First name</label>
+						<div class="control"><input id="contact-first" class="input" type="text" name="first_name" autocomplete="given-name" required /></div>
+					</div>
+				</div>
+				<div class="column">
+					<div class="field">
+						<label class="label" for="contact-last">Surname</label>
+						<div class="control"><input id="contact-last" class="input" type="text" name="last_name" autocomplete="family-name" required /></div>
+					</div>
 				</div>
 			</div>
 			<div class="field">
 				<label class="label" for="contact-email">Email</label>
 				<div class="control has-icons-left">
-					<input id="contact-email" class="input" type="email" placeholder="Your email" name="email" autocomplete="email" required />
+					<input id="contact-email" class="input" type="email" name="email" autocomplete="email" placeholder="So we can reply to you" required />
 					<span class="icon is-small is-left" aria-hidden="true"><i class="fas fa-envelope"></i></span>
 				</div>
 			</div>
 			<div class="field">
-				<label class="label" for="contact-organization">Organization <span class="has-text-weight-normal">(optional)</span></label>
-				<div class="control">
-					<input id="contact-organization" class="input" type="text" placeholder="Institution, company or group" name="organization" autocomplete="organization" />
+				<label class="label" for="contact-institution">Institution or organization</label>
+				<div class="control has-icons-left">
+					<input id="contact-institution" class="input" type="text" name="institution" autocomplete="organization" placeholder="University, hospital, institute or company" required />
+					<span class="icon is-small is-left" aria-hidden="true"><i class="fas fa-building-columns"></i></span>
 				</div>
 			</div>
-			<div class="field">
-				<label class="label" for="contact-role">I am a&hellip;</label>
-				<div class="control">
-					<div class="select is-fullwidth">
-						<select id="contact-role" name="role">
-							<option>Postdoc in Boston</option>
-							<option>Incoming postdoc or graduate student</option>
-							<option>Institution or postdoc office</option>
-							<option>Foundation or donor</option>
-							<option>Company or sponsor</option>
-							<option>Community organization</option>
-							<option>Other</option>
-						</select>
+			<div class="columns is-variable is-3 mb-0">
+				<div class="column">
+					<div class="field">
+						<label class="label" for="contact-role">I am a&hellip;</label>
+						<div class="control"><div class="select is-fullwidth">
+							<select id="contact-role" name="who_i_am" required>
+								<option value="" disabled selected>Choose one</option>
+								<option>Postdoc</option>
+								<option>Graduate student</option>
+								<option>Incoming postdoc</option>
+								<option>Faculty or staff</option>
+								<option>Institution or postdoc office</option>
+								<option>Company</option>
+								<option>Founder or startup</option>
+								<option>Sponsor</option>
+								<option>Other</option>
+							</select>
+						</div></div>
+					</div>
+				</div>
+				<div class="column">
+					<div class="field">
+						<label class="label" for="contact-type">My enquiry is about&hellip;</label>
+						<div class="control"><div class="select is-fullwidth">
+							<select id="contact-type" name="enquiry_type" required>
+								<option value="" disabled selected>Choose one</option>
+								<option>A general question</option>
+								<option>Events</option>
+								<option>Joining or volunteering</option>
+								<option>Partnership or sponsorship</option>
+								<option>Speaking at an event</option>
+								<option>Media or press</option>
+								<option>Other</option>
+							</select>
+						</div></div>
 					</div>
 				</div>
 			</div>
 			<div class="field">
-				<label class="label" for="contact-message">Message</label>
+				<label class="label" for="contact-subject">Subject</label>
+				<div class="control"><input id="contact-subject" class="input" type="text" name="subject" placeholder="A short title for your message" required /></div>
+			</div>
+			<div class="field">
+				<label class="label" for="contact-message">Your question or message</label>
 				<div class="control">
-					<textarea id="contact-message" class="textarea" placeholder="Your message" name="message" required></textarea>
+					<textarea id="contact-message" class="textarea" rows="5" name="message" placeholder="Write your question, idea or any other information here" required></textarea>
 				</div>
 			</div>
 			{% if not site.contact_form.access_key %}
-			<p class="notification is-warning is-light is-size-7">The contact form is being set up. Until then, please reach us on
-				{% for s in social_media %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>{{ " or " if not loop.last }}{% endfor %}.
+			<p class="notification is-warning is-light is-size-7">The contact form is being set up. Until then, please email us at
+				<a href="mailto:{{ site.email.general }}">{{ site.email.general }}</a>.
 			</p>
 			{% endif %}
 		</section>
@@ -64,7 +98,7 @@
 			<div class="buttons">
 				<button type="submit" class="button is-primary"{% if not site.contact_form.access_key %} disabled{% endif %}>
 					<span class="icon" aria-hidden="true"><i class="fas fa-paper-plane"></i></span>
-					<span>Send</span>
+					<span>Send message</span>
 				</button>
 				<button type="button" class="button">Cancel</button>
 			</div>

@@ -64,12 +64,13 @@
 <form class="pib-form" action="{{ site.contact_form.action }}" method="POST">
 	<input type="hidden" name="access_key" value="{{ site.contact_form.access_key }}" />
 	<input type="hidden" name="subject" value="Website form: {{ name }}" />
+	<input type="hidden" name="from_name" value="{{ site.contact_form.from_name }}" />
 	<input type="checkbox" name="botcheck" class="is-hidden" tabindex="-1" autocomplete="off" />
 {% endmacro %}
 {% macro formEnd(label, site, social_media, style="is-primary") %}
 	{% if not site.contact_form.access_key %}
-	<p class="notification is-warning is-light is-size-7">This form is being set up. Until then, please reach us on
-		{% for s in social_media %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a>{{ " or " if not loop.last }}{% endfor %}.
+	<p class="notification is-warning is-light is-size-7">This form is being set up. Until then, please email us at
+		<a href="mailto:{{ site.email.general }}">{{ site.email.general }}</a>.
 	</p>
 	{% endif %}
 	<button type="submit" class="button {{ style }}"{% if not site.contact_form.access_key %} disabled{% endif %}>{{ label }}</button>

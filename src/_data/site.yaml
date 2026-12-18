@@ -69,8 +69,8 @@ home_tabs:
 
 # Contact addresses. TO CONFIRM before launch.
 email:
-  general: ""        # e.g. hello@postdocsinboston.org
-  partnerships: ""   # e.g. partnerships@postdocsinboston.org
+  general: "postdocinboston@gmail.com"
+  partnerships: "postdocinboston@gmail.com"
   conduct: ""        # where to report community guideline concerns
 
 # External links for buttons. Empty = button hidden.
@@ -110,7 +110,10 @@ stats:
 # Recommended: Web3Forms (free up to 250 messages/month).
 #   1. Get a free access key at https://web3forms.com with the team inbox.
 #   2. Paste it below. Until then, the form shows a "coming soon" note.
+#   Messages from every form on the site go to the inbox the key was created with
+#   (postdocinboston@gmail.com).
 contact_form:
   action: "https://api.web3forms.com/submit"
   access_key: ""   # TO CONFIRM
   subject: "New message from the Postdocs in Boston website"
+  from_name: "Postdocs in Boston website"
