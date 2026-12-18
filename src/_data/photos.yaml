@@ -7,18 +7,18 @@
 # Only use photos you have permission for (see Community Guidelines).
 
 home-why:
-  file: ""
+  file: "images/photos/home-why.jpg"
   placeholder: https://images.unsplash.com/photo-1776039325185-8fd3d46af4e6?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/diverse-group-of-people-attending-a-presentation-in-person-conference-HETN8rHahA8
-  alt: An audience listening to a presentation
+  alt: Postdocs in the audience at our Opening Night career event
   used_on: Home, 'Why we exist' (beside the text)
   size: 1600 x 1200 px, landscape
   suggest: Audience at one of our talks (e.g. Opening Night)
 home-card-community:
-  file: ""
+  file: "images/photos/home-community.jpg"
   placeholder: https://images.unsplash.com/photo-1733341127451-310048ab18c4?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/a-group-of-people-sitting-at-a-table-with-drinks-HmBX1JpqtCU
-  alt: A group of people talking around a table with drinks
+  alt: Three attendees smiling with plates of food at Opening Night
   used_on: Home, 'Community' card; For Postdocs, Community section
   size: 1200 x 800 px (3:2)
   suggest: People talking at a social
@@ -31,10 +31,10 @@ home-card-research:
   size: 1200 x 800 px (3:2)
   suggest: Postdocs at a bench or a whiteboard
 home-card-careers:
-  file: ""
+  file: "images/photos/home-careers.jpg"
   placeholder: https://images.unsplash.com/photo-1758873268998-2f77c2d38862?auto=format&fit=crop&w=1600&q=70
   placeholder_credit: https://unsplash.com/photos/team-collaborating-around-a-whiteboard-during-a-meeting-rgKX4o2xSqI
-  alt: A team discussing ideas around a whiteboard
+  alt: Speakers on a panel at our Opening Night career event
   used_on: Home, 'Careers & Innovation' card; For Postdocs, Careers section
   size: 1200 x 800 px (3:2)
   suggest: Fireside chat or speaker panel

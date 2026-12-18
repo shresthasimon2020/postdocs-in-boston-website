@@ -48,8 +48,8 @@
   attendance: Sold out [exact number to confirm]
   sponsor: GENEWIZ, part of Azenta Life Sciences
   summary: 'The launch of our Career & Networking Series: four speakers, a fireside chat, dinner and a sold-out room of postdocs thinking about what comes next.'
-  photo: ''
-  photo_alt: ''
+  photo: images/events/opening-night/opening-night-cover.jpg
+  photo_alt: Postdocs in the audience at Opening Night
   story:
     - h: Why we started the series
       body:
@@ -63,19 +63,19 @@
     - name: Ramani Varanasi
       title: CEO, LIBRIS Innovations; Board Director, Volari Therapeutics
       message: Be bold, step beyond your comfort zone and create your own path, even when it doesn't follow a traditional career trajectory.
-      photo: ''
+      photo: images/events/opening-night/ramani-varanasi.jpg
     - name: Nikolaos Tsopoulidis
       title: Entrepreneur in Residence – Senior Principal Scientist, Sanofi
       message: 'Treat failure as part of growth: learn from setbacks, stay persistent and approach new opportunities with confidence and courage.'
-      photo: ''
+      photo: images/events/opening-night/nikolaos-tsopoulidis.jpg
     - name: Kirti Sharma
       title: Executive Director & Head of Proteomics, Kymera Therapeutics
       message: Be brave, take your place in the room and value your own perspective, while creating opportunities for others to grow.
-      photo: ''
+      photo: images/events/opening-night/kirti-sharma.jpg
     - name: Elizabeth Louie
       title: Scientific Development Manager, GENEWIZ, Azenta Life Sciences
       message: Stay open to opportunities, especially the ones that feel unfamiliar or intimidating at first. Saying yes can shape a rewarding career.
-      photo: ''
+      photo: images/events/opening-night/elizabeth-louie.jpg
   after:
     - h: Thank you to our sponsor
       body:
@@ -84,16 +84,14 @@
       body:
         - What began as an idea to bring postdocs together had grown, after three earlier social gatherings, into our first sold-out professional event. Thank you to our speakers, sponsor, attendees and organizing team for making it possible.
   gallery:
-    - caption: Opening Night event banner
-      file: ''
-    - caption: Group photo with speakers and organizers
-      file: ''
-    - caption: Individual speaker photos
+    - caption: Opening Night welcome slide
+      file: images/events/opening-night/on-banner.jpg
+    - caption: Group photo of the organizing team
       file: ''
     - caption: Fireside chat
-      file: ''
+      file: images/events/opening-night/on-fireside.jpg
     - caption: Networking and dinner
-      file: ''
+      file: images/events/opening-night/on-networking.jpg
     - caption: 'Sponsor logo: GENEWIZ | Azenta Life Sciences'
       file: ''
 - id: early-gatherings
