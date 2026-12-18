@@ -39,6 +39,73 @@ nav:
     url: "about.html"
     path: "/about.html"
 
+# Side menu (the "Menu" button, top left). One block per page, with its sections.
+# "id" is the section anchor on that page.
+side_menu:
+  - label: "Home"
+    url: "./"
+    icon: "fas fa-house"
+    sections:
+      - { label: "Why we exist", id: "why" }
+      - { label: "Find your place", id: "what-we-do" }
+      - { label: "What's coming up", id: "coming-up" }
+      - { label: "What we've done so far", id: "past" }
+  - label: "Events"
+    url: "events.html"
+    icon: "fas fa-calendar-days"
+    sections:
+      - { label: "Upcoming events", id: "upcoming" }
+      - { label: "First time at an event?", id: "first-time" }
+      - { label: "Past events", id: "past-events" }
+  - label: "For Postdocs"
+    url: "for-postdocs.html"
+    icon: "fas fa-user-graduate"
+    sections:
+      - { label: "Community", id: "community" }
+      - { label: "Peer support", id: "peer-support" }
+      - { label: "Lab Notes", id: "lab-notes" }
+      - { label: "Research collaboration", id: "research" }
+      - { label: "Mentorship", id: "mentorship" }
+      - { label: "Career & leadership", id: "careers" }
+      - { label: "Innovation & entrepreneurship", id: "innovation" }
+  - label: "Coming to Boston"
+    url: "coming-to-boston.html"
+    icon: "fas fa-map-location-dot"
+    sections:
+      - { label: "Welcome to Boston", id: "intro" }
+      - { label: "Thinking about a Boston postdoc?", id: "thinking" }
+      - { label: "Ask a Postdoc", id: "ask" }
+      - { label: "Housing and living costs", id: "housing" }
+      - { label: "Visas, taxes and paperwork", id: "visas" }
+      - { label: "Your first 90 days", id: "first90" }
+      - { label: "Arrival Buddy", id: "buddy" }
+  - label: "Partner With Us"
+    url: "partner-with-us.html"
+    icon: "fas fa-handshake"
+    sections:
+      - { label: "Our approach", id: "approach" }
+      - { label: "Institutions", id: "institutions" }
+      - { label: "Companies and sponsors", id: "companies" }
+      - { label: "Startups and founders", id: "startups-partner" }
+      - { label: "Support our work", id: "support" }
+      - { label: "Contact our partnerships team", id: "contact" }
+  - label: "Open Mic"
+    url: "open-mic.html"
+    icon: "fas fa-microphone-lines"
+    sections:
+      - { label: "Music", id: "music" }
+      - { label: "Postdoc Stories", id: "stories" }
+      - { label: "Creative Corner", id: "creative" }
+  - label: "About"
+    url: "about.html"
+    icon: "fas fa-circle-info"
+    sections:
+      - { label: "Meet the team", id: "meet" }
+      - { label: "Board members", id: "the-team" }
+      - { label: "How we work", id: "how-we-work" }
+      - { label: "Community guidelines", id: "guidelines" }
+      - { label: "Join our team", id: "join-team" }
+
 # Home page tab bar (just below the big banner). One entry per tab.
 # icon = a Font Awesome 6 class (fontawesome.com/icons), hint = one short line.
 home_tabs:

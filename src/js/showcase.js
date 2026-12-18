@@ -1,3 +1,32 @@
+// Side menu (Menu button, top left)
+document.addEventListener("DOMContentLoaded", function () {
+  var menu = document.getElementById("side-menu");
+  var toggle = document.querySelector(".side-menu-toggle");
+  var backdrop = document.querySelector(".side-menu-backdrop");
+  if (!menu || !toggle) return;
+  function open() {
+    menu.hidden = false; backdrop.hidden = false;
+    requestAnimationFrame(function () { menu.classList.add("is-open"); backdrop.classList.add("is-open"); });
+    menu.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("side-menu-locked");
+    var first = menu.querySelector(".side-menu__close"); if (first) first.focus();
+  }
+  function close(returnFocus) {
+    menu.classList.remove("is-open"); backdrop.classList.remove("is-open");
+    menu.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("side-menu-locked");
+    setTimeout(function () { menu.hidden = true; backdrop.hidden = true; }, 250);
+    if (returnFocus) toggle.focus();
+  }
+  toggle.addEventListener("click", function () { menu.classList.contains("is-open") ? close(true) : open(); });
+  document.querySelectorAll("[data-side-menu-close]").forEach(function (el) { el.addEventListener("click", function () { close(true); }); });
+  menu.querySelectorAll("[data-side-menu-link]").forEach(function (el) { el.addEventListener("click", function () { close(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("is-open")) close(true); });
+});
+
+
 // Get that hamburger menu cookin' //
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -172,3 +201,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
